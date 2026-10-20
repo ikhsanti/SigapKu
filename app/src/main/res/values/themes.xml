@@ -1,0 +1,25 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.SigapKu" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Primary brand color (Red Emergency Theme). -->
+        <item name="colorPrimary">@color/merah_darurat</item>
+        <item name="colorPrimaryVariant">@color/merah_darurat_dark</item>
+        <item name="colorOnPrimary">@color/putih</item>
+
+        <!-- Secondary brand color (Orange Emergency Accent). -->
+        <item name="colorSecondary">@color/oranye_siaga</item>
+        <item name="colorSecondaryVariant">@color/oranye_siaga</item>
+        <item name="colorOnSecondary">@color/putih</item>
+
+        <!-- Status bar color. -->
+        <item name="android:statusBarColor">@color/merah_darurat</item>
+
+        <!-- Background color -->
+        <item name="android:windowBackground">@color/abu_terang</item>
+
+        <!-- Default Font Family -->
+        <item name="fontFamily">@font/inter</item>
+    </style>
+
+    <style name="Theme.SigapKu" parent="Base.Theme.SigapKu" />
+</resources>

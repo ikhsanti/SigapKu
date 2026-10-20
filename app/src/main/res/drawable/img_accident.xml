@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="133dp"
+    android:viewportWidth="300"
+    android:viewportHeight="200">
+    <!-- Dark Asphalt Road Background -->
+    <path
+        android:fillColor="#18181B"
+        android:pathData="M0,0h300v200h-300z" />
+
+    <!-- Danger Orange Zone Background Glow -->
+    <path
+        android:fillColor="#271406"
+        android:pathData="M20,200 C50,90 110,50 160,50 C220,50 260,100 280,200 Z" />
+
+    <!-- Road Markings -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FACC15"
+        android:strokeWidth="4"
+        android:pathData="M0,165 L300,165" />
+
+    <!-- Collision Impact Burst (Yellow/Orange Flash) -->
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M140,85 L148,102 L165,95 L155,110 L175,120 L153,125 L160,145 L140,132 L128,148 L128,128 L108,125 L125,112 L112,98 L132,105 Z" />
+    <path
+        android:fillColor="#EF4444"
+        android:pathData="M140,95 L145,106 L157,101 L150,111 L163,118 L148,121 L152,135 L139,126 L130,137 L130,123 L116,121 L128,112 L119,102 L134,107 Z" />
+
+    <!-- Car 1 (Red Vehicle - Left Side Impacted) -->
+    <path
+        android:fillColor="#DC2626"
+        android:pathData="M30,150 L35,120 C37,112 43,105 50,103 L95,95 L125,105 C132,107 138,115 140,123 L145,150 Z" />
+    <!-- Car 1 Roof/Glass -->
+    <path
+        android:fillColor="#1E293B"
+        android:pathData="M55,103 L80,97 L110,105 L105,115 L50,115 Z" />
+    <!-- Car 1 Wheels -->
+    <path
+        android:fillColor="#09090B"
+        android:pathData="M55,150 A12,12 0 1,1 54.9,150 Z M120,150 A12,12 0 1,1 119.9,150 Z" />
+
+    <!-- Car 2 (Blue Vehicle - Right Side Collision) -->
+    <path
+        android:fillColor="#2563EB"
+        android:pathData="M135,150 L140,122 C142,114 148,107 155,104 L198,96 L230,104 C238,106 244,113 246,120 L250,150 Z" />
+    <!-- Car 2 Roof/Glass -->
+    <path
+        android:fillColor="#1E293B"
+        android:pathData="M160,104 L190,98 L218,104 L215,115 L155,115 Z" />
+    <!-- Car 2 Wheels -->
+    <path
+        android:fillColor="#09090B"
+        android:pathData="M160,150 A12,12 0 1,1 159.9,150 Z M225,150 A12,12 0 1,1 224.9,150 Z" />
+
+    <!-- Warning Triangle Sign in Foreground -->
+    <path
+        android:fillColor="#EA580C"
+        android:pathData="M245,185 L285,185 L265,145 Z" />
+    <path
+        android:fillColor="#18181B"
+        android:pathData="M252,180 L278,180 L265,153 Z" />
+    <path
+        android:fillColor="#FACC15"
+        android:pathData="M263,160 h4 v12 h-4 z M263,174 h4 v4 h-4 z" />
+</vector>

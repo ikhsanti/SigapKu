@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="133dp"
+    android:viewportWidth="300"
+    android:viewportHeight="200">
+    <!-- Dark Smoky Night Sky Background -->
+    <path
+        android:fillColor="#1A0505"
+        android:pathData="M0,0h300v200h-300z" />
+
+    <!-- Outer Smoke & Glow -->
+    <path
+        android:fillColor="#3D0000"
+        android:pathData="M30,200 C50,120 100,80 150,80 C200,80 250,120 270,200 Z" />
+    <path
+        android:fillColor="#6A0D00"
+        android:pathData="M10,200 C40,100 90,60 160,60 C230,60 270,110 290,200 Z" />
+
+    <!-- Distant Silhouettes (Burning Trees & Structures) -->
+    <path
+        android:fillColor="#120202"
+        android:pathData="M0,200 L15,160 L25,200 L40,140 L55,200 L80,130 L100,200 L120,150 L140,200 L170,120 L195,200 L220,140 L240,200 L260,150 L280,200 L300,160 L300,200 Z" />
+
+    <!-- Outer Wild Fire Flames (Red) -->
+    <path
+        android:fillColor="#D32F2F"
+        android:pathData="M20,200 Q40,110 70,130 Q100,50 130,100 Q160,20 190,80 Q220,40 250,110 Q280,120 290,200 Z" />
+
+    <!-- Mid Fire Flames (Bright Orange) -->
+    <path
+        android:fillColor="#FF5722"
+        android:pathData="M40,200 Q60,120 90,140 Q120,70 150,110 Q180,40 210,100 Q240,80 260,150 Q270,170 280,200 Z" />
+
+    <!-- Intense Inner Fire Core (Golden Yellow) -->
+    <path
+        android:fillColor="#FFC107"
+        android:pathData="M70,200 Q90,140 120,150 Q150,80 170,120 Q190,70 220,130 Q240,110 250,200 Z" />
+
+    <!-- Hottest Center Core (Pure White/Yellow Glow) -->
+    <path
+        android:fillColor="#FFF59D"
+        android:pathData="M100,200 Q120,160 140,170 Q160,110 180,140 Q200,120 220,170 Q230,180 235,200 Z" />
+
+    <!-- Rising Embers & Sparks -->
+    <path
+        android:fillColor="#FFD54F"
+        android:pathData="M80,80 A3,3 0 1,1 74,80 A3,3 0 1,1 80,80 Z M130,40 A4,4 0 1,1 122,40 A4,4 0 1,1 130,40 Z M175,25 A3,3 0 1,1 169,25 A3,3 0 1,1 175,25 Z M220,50 A3.5,3.5 0 1,1 213,50 A3.5,3.5 0 1,1 220,50 Z M250,75 A2.5,2.5 0 1,1 245,75 A2.5,2.5 0 1,1 250,75 Z" />
+</vector>

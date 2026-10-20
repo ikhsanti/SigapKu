@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="133dp"
+    android:viewportWidth="300"
+    android:viewportHeight="200">
+    <!-- Dark Stormy Sky Background -->
+    <path
+        android:fillColor="#0B132B"
+        android:pathData="M0,0h300v200h-300z" />
+
+    <!-- Dark Storm Clouds -->
+    <path
+        android:fillColor="#1C2541"
+        android:pathData="M-10,40 C10,10 50,10 70,30 C90,10 130,10 150,30 C170,10 210,10 230,30 C250,10 290,10 310,40 L310,90 L-10,90 Z" />
+
+    <!-- Lightning Strike Flash -->
+    <path
+        android:fillColor="#FFD166"
+        android:pathData="M170,20 L140,70 L160,70 L130,120 L180,60 L160,60 Z" />
+
+    <!-- Cracked Mountains in Background -->
+    <path
+        android:fillColor="#3A506B"
+        android:pathData="M0,150 L50,90 L110,150 L170,80 L240,150 L300,100 L300,200 L0,200 Z" />
+
+    <!-- Earthquake Earth Fissure Cracks (Dark Brown Ground) -->
+    <path
+        android:fillColor="#1C1917"
+        android:pathData="M0,140 L300,140 L300,200 L0,200 Z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#78350F"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M30,140 L60,160 L50,180 L90,200 M150,140 L140,165 L170,185 L160,200 M240,140 L220,160 L250,180" />
+
+    <!-- Tsunami / Flood High Water Surge Waves -->
+    <path
+        android:fillColor="#0284C7"
+        android:pathData="M0,160 C40,140 80,180 120,160 C160,140 200,180 240,160 C270,145 290,155 300,160 L300,200 L0,200 Z" />
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M0,175 C50,160 90,190 140,170 C190,150 230,185 300,170 L300,200 L0,200 Z" />
+
+    <!-- Wave Foam Crests (White) -->
+    <path
+        android:fillColor="#E0F2FE"
+        android:pathData="M30,152 C40,142 50,142 60,150 C50,153 40,153 30,152 Z M150,152 C160,142 170,142 180,150 C170,153 160,153 150,152 Z" />
+</vector>

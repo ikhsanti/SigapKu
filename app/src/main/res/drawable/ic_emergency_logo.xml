@@ -1,0 +1,14 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Outer Shield -->
+    <path
+        android:fillColor="#D32F2F"
+        android:pathData="M12,1L3,5v6c0,5.55 3.84,10.74 9,12c5.16,-1.26 9,-6.45 9,-12V5L12,1z" />
+    <!-- Inner Cross / Emergency Icon -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M11,7h2v4h4v2h-4v4h-2v-4H7v-2h4V7z" />
+</vector>

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="133dp"
+    android:viewportWidth="300"
+    android:viewportHeight="200">
+    <!-- Deep Blue Night Sky Background -->
+    <path
+        android:fillColor="#0A192F"
+        android:pathData="M0,0h300v200h-300z" />
+
+    <!-- Emergency Lights Glow Arc -->
+    <path
+        android:fillColor="#102A45"
+        android:pathData="M30,200 C50,100 100,50 150,50 C200,50 250,100 270,200 Z" />
+
+    <!-- Road Surface -->
+    <path
+        android:fillColor="#1E293B"
+        android:pathData="M0,150 L300,150 L300,200 L0,200 Z" />
+    <path
+        android:fillColor="#94A3B8"
+        android:pathData="M20,175 L60,175 M120,175 L180,175 M240,175 L280,175"
+        android:strokeWidth="3"
+        android:strokeColor="#94A3B8"
+        android:strokeLineCap="round" />
+
+    <!-- Ambulance Body (White & Silver) -->
+    <path
+        android:fillColor="#F8FAFC"
+        android:pathData="M50,150 L50,85 C50,80 54,75 60,75 L180,75 L225,100 L245,115 C248,117 250,121 250,125 L250,150 Z" />
+
+    <!-- Ambulance Front Cab Glass (Dark Blue Tint) -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M185,82 L220,102 L240,118 L185,118 Z" />
+
+    <!-- Red Emergency Stripe Across Ambulance -->
+    <path
+        android:fillColor="#E11D48"
+        android:pathData="M50,120 L248,120 L250,135 L50,135 Z" />
+
+    <!-- Red Medical Cross Emblem -->
+    <path
+        android:fillColor="#E11D48"
+        android:pathData="M105,90 h15 v10 h10 v15 h-10 v10 h-15 v-10 h-10 v-15 h10 z" />
+
+    <!-- Emergency Beacon Siren Light on Roof (Glowing Red & Blue) -->
+    <path
+        android:fillColor="#EF4444"
+        android:pathData="M110,68 h12 v7 h-12 z" />
+    <path
+        android:fillColor="#3B82F6"
+        android:pathData="M122,68 h12 v7 h-12 z" />
+
+    <!-- Siren Light Beams Rays -->
+    <path
+        android:fillColor="#F87171"
+        android:pathData="M80,50 L110,68 L90,75 Z" />
+    <path
+        android:fillColor="#60A5FA"
+        android:pathData="M160,50 L134,68 L150,75 Z" />
+
+    <!-- Wheels (Dark Rubber & Chrome Hub) -->
+    <!-- Back Wheel -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M85,150 A18,18 0 1,1 84.9,150 Z" />
+    <path
+        android:fillColor="#CBD5E1"
+        android:pathData="M85,150 A8,8 0 1,1 84.9,150 Z" />
+    <!-- Front Wheel -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M205,150 A18,18 0 1,1 204.9,150 Z" />
+    <path
+        android:fillColor="#CBD5E1"
+        android:pathData="M205,150 A8,8 0 1,1 204.9,150 Z" />
+
+    <!-- ECG Heartbeat Monitor Wave Line overlay -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#22C55E"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M10,40 L60,40 L70,25 L80,55 L90,15 L100,45 L110,40 L290,40" />
+</vector>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Grand Design Brand Colors -->
+    <color name="merah_darurat">#D32F2F</color>
+    <color name="merah_darurat_dark">#B71C1C</color>
+    <color name="merah_darurat_light">#FFCDD2</color>
+    <color name="oranye_siaga">#FF6F00</color>
+    <color name="hijau_aman">#2E7D32</color>
+    <color name="abu_terang">#F5F5F5</color>
+    <color name="hitam_pekat">#1A1A1A</color>
+    <color name="putih">#FFFFFF</color>
+
+    <!-- Color Aliases for Drawables & Compatibility -->
+    <color name="white">@color/putih</color>
+    <color name="primary_red">@color/merah_darurat</color>
+    <color name="primary_red_dark">@color/merah_darurat_dark</color>
+    <color name="primary_red_light">@color/merah_darurat_light</color>
+    <color name="primary_red_gradient_start">#E53935</color>
+    <color name="primary_red_gradient_end">#B71C1C</color>
+
+    <!-- Deep Command Center Dark Red (Login Background) -->
+    <color name="login_bg_start">#B71C1C</color>
+    <color name="login_bg_center">#7F0000</color>
+    <color name="login_bg_end">#2C0000</color>
+
+    <!-- Accent Orange -->
+    <color name="accent_orange">#FF5722</color>
+    <color name="accent_orange_dark">#E64A19</color>
+    <color name="accent_orange_gradient_start">#FF7043</color>
+    <color name="accent_orange_gradient_end">#D84315</color>
+
+    <!-- Background & Surface Colors -->
+    <color name="background_light">#F8F9FA</color>
+    <color name="background_soft_gradient_top">#FFF8F8</color>
+    <color name="background_soft_gradient_bottom">#F1F3F6</color>
+    <color name="card_background">#FFFFFF</color>
+    <color name="surface_variant">#FAFAFA</color>
+
+    <!-- Danger Badges -->
+    <color name="danger_high">#D32F2F</color>
+    <color name="danger_high_bg">#FFEBEE</color>
+    <color name="danger_medium">#F9A825</color>
+    <color name="bottom_nav_inactive">#666666</color>
+    <color name="text_secondary">#666666</color>
+    <color name="putih_80">#CCFFFFFF</color>
+
+    <!-- Category Icon Tint Backgrounds -->
+    <color name="cat_fire_bg">#FFF0ED</color>
+    <color name="cat_medical_bg">#E1F5FE</color>
+    <color name="cat_accident_bg">#FFF3E0</color>
+    <color name="cat_disaster_bg">#E8F5E9</color>
+</resources>

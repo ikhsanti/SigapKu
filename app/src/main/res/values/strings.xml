@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SigapKu</string>
+    <string name="app_tagline">Tanggap Darurat &amp; Keselamatan</string>
+
+    <!-- Login Activity -->
+    <string name="login_title">Masuk SigapKu</string>
+
+    <!-- Hint Text for Login Inputs -->
+    <string name="hint_username">Username</string>
+    <string name="hint_password">Password</string>
+
+    <!-- Validation Error Messages -->
+    <string name="error_empty_username">Username tidak boleh kosong</string>
+    <string name="error_empty_password">Password tidak boleh kosong</string>
+
+    <string name="btn_login">LOGIN</string>
+
+    <!-- Main Activity -->
+    <string name="main_title">SigapKu - Tanggap Darurat</string>
+    <string name="main_header_welcome">Layanan Tanggap Darurat Siaga 24/7</string>
+    <string name="main_hotline_info">Panggilan Darurat: 112 / 113 / 118</string>
+    <string name="main_header_title">Kategori Kejadian Darurat</string>
+    <string name="main_header_subtitle">Pilih kategori untuk melihat prosedur penanganan cepat</string>
+    <string name="menu_logout">Log Out</string>
+    <string name="btn_see_detail">Lihat Detail</string>
+    <string name="nav_home">Beranda</string>
+    <string name="nav_contacts">Kontak</string>
+    <string name="nav_profile">Profil</string>
+    <string name="preference_username_key">username</string>
+    <string name="login_success">Login Berhasil. Selamat datang, %1$s!</string>
+    <string name="search_categories">Cari kategori</string>
+    <string name="search_categories_hint">Cari kategori darurat</string>
+    <string name="category_image_description">Ilustrasi kategori darurat</string>
+    <string name="danger_critical">Kritis</string>
+    <string name="danger_very_high">Sangat Tinggi</string>
+    <string name="danger_high">Tinggi</string>
+    <string name="danger_medium">Sedang</string>
+    <string name="numbered_step">%1$d. %2$s</string>
+    <string name="btn_call_emergency">Hubungi %1$s</string>
+    <string name="error_missing_category">Data kategori tidak tersedia.</string>
+    <string name="section_desc_title">Deskripsi Kejadian</string>
+    <string name="section_procedure_title">Prosedur &amp; Langkah Penanganan</string>
+    <string name="profile_app_version">Versi %1$s</string>
+    <string name="emergency_contacts_subtitle">Hubungi layanan darurat resmi berikut.</string>
+    <string name="btn_call_short">Panggil</string>
+    <string name="contact_general">Darurat Umum</string>
+    <string name="contact_general_number">112</string>
+    <string name="contact_police">Polisi</string>
+    <string name="contact_police_number">110</string>
+    <string name="contact_ambulance">Ambulans</string>
+    <string name="contact_ambulance_number">118</string>
+    <string name="contact_fire">Pemadam Kebakaran</string>
+    <string name="contact_fire_number">113</string>
+    <string name="contact_basarnas">Basarnas</string>
+    <string name="contact_basarnas_number">115</string>
+    <string name="contact_bnpb">BNPB</string>
+    <string name="contact_bnpb_number">117</string>
+    <string name="contact_pln">PLN</string>
+    <string name="contact_pln_number">123</string>
+    <string name="sos_button">SOS</string>
+    <string name="sos_confirmation_title">SOS</string>
+    <string name="sos_confirmation_message">Kirim sinyal darurat?</string>
+    <string name="sos_confirm">Ya</string>
+    <string name="sos_cancel">Batal</string>
+    <string name="sos_location_permission_title">Izin Lokasi Diperlukan</string>
+    <string name="sos_location_permission_rationale">SigapKu memerlukan lokasi Anda untuk menyertakan titik lokasi dalam pesan darurat.</string>
+    <string name="sos_continue">Lanjutkan</string>
+    <string name="sos_permission_denied_explanation">Izin lokasi ditolak. Aktifkan izin lokasi agar pesan SOS menyertakan lokasi Anda.</string>
+    <string name="sos_open_settings">Pengaturan</string>
+    <string name="sos_gps_disabled">GPS mati. Aktifkan lokasi perangkat lalu coba SOS kembali.</string>
+    <string name="sos_location_unavailable">Lokasi terakhir belum tersedia. Coba lagi setelah perangkat memperoleh lokasi.</string>
+    <string name="sos_location_error_unknown">Terjadi kesalahan yang tidak diketahui.</string>
+    <string name="sos_location_error">Lokasi gagal diperoleh: %1$s</string>
+    <string name="sos_message">DARURAT! Saya butuh bantuan. Lokasi saya: https://maps.google.com/?q=%1$s</string>
+    <string name="sos_share_title">Bagikan pesan darurat</string>
+    <string name="sos_no_messaging_app">Aplikasi pesan tidak tersedia di perangkat ini.</string>
+    <string name="private_contacts_title">Kontak Pribadi</string>
+    <string name="private_contacts_description">Simpan 1–3 nomor keluarga untuk menerima pesan SOS melalui SMS.</string>
+    <string name="private_contact_hint">Nomor telepon</string>
+    <string name="private_contact_invalid">Masukkan nomor telepon yang valid.</string>
+    <string name="private_contact_limit">Maksimal 3 kontak pribadi.</string>
+    <string name="private_contact_duplicate">Nomor tersebut sudah tersimpan.</string>
+    <string name="private_contact_remove">Hapus</string>
+    <string name="btn_add">Tambah</string>
+    <string name="emergency_contacts_title">Kontak Darurat</string>
+
+    <!-- Logout Confirmation Dialog -->
+    <string name="dialog_logout_title">Konfirmasi Log Out</string>
+    <string name="dialog_logout_message">Apakah Anda yakin ingin keluar?</string>
+    <string name="dialog_logout_positive">Log Out</string>
+    <string name="dialog_logout_negative">Batal</string>
+
+    <!-- Emergency Categories Content -->
+    <!-- Kebakaran -->
+    <string name="cat_fire_title">Kebakaran</string>
+    <string name="cat_fire_desc">Kebakaran gedung atau pemukiman merupakan situasi darurat yang membutuhkan penanganan cepat dan tenang. Kepanikan dapat membahayakan jiwa.</string>
+    <string name="cat_fire_full_desc">Kebakaran dapat menyebar cepat dan menghasilkan asap beracun. Utamakan evakuasi dan jangan mengambil risiko untuk menyelamatkan barang.</string>
+    <string name="cat_fire_phone">113</string>
+    <string-array name="cat_fire_steps">
+        <item>Beritahu orang di sekitar dan aktifkan alarm kebakaran jika tersedia.</item>
+        <item>Segera keluar melalui jalur evakuasi dan tangga; jangan gunakan lift.</item>
+        <item>Jika ada asap, merunduk atau merangkak di bawah asap dan lindungi hidung serta mulut.</item>
+        <item>Jangan kembali masuk atau memadamkan api yang sudah membesar.</item>
+        <item>Setelah aman, hubungi pemadam kebakaran di 113 dan ikuti arahan petugas.</item>
+    </string-array>
+
+    <!-- Medis -->
+    <string name="cat_medical_title">Darurat Medis</string>
+    <string name="cat_medical_desc">Kondisi medis mendesak seperti serangan jantung, pendarahan hebat, atau tidak sadarkan diri membutuhkan pertolongan pertama yang cepat.</string>
+    <string name="cat_medical_full_desc">Keadaan seperti tidak sadar, kesulitan bernapas, nyeri dada berat, atau pendarahan hebat memerlukan bantuan medis segera.</string>
+    <string name="cat_medical_phone">118</string>
+    <string-array name="cat_medical_steps">
+        <item>Pastikan lokasi aman, lalu periksa respons dan pernapasan korban.</item>
+        <item>Hubungi ambulans di 118 dan jelaskan lokasi serta kondisi korban.</item>
+        <item>Jika korban tidak bernapas normal, lakukan RJP jika terlatih atau dipandu operator.</item>
+        <item>Tekan pendarahan dengan kain atau kasa bersih; jangan cabut benda yang menancap.</item>
+        <item>Jangan beri makan atau minum, dan jangan pindahkan korban kecuali ada bahaya langsung.</item>
+    </string-array>
+
+    <!-- Kecelakaan -->
+    <string name="cat_accident_title">Kecelakaan Lalu Lintas</string>
+    <string name="cat_accident_desc">Insiden lalu lintas jalan raya yang dapat mengakibatkan cedera fisik, kerusakan kendaraan, serta bahaya susulan di jalan raya.</string>
+    <string name="cat_accident_full_desc">Kecelakaan lalu lintas dapat menimbulkan cedera dan bahaya susulan dari kendaraan yang melintas. Lindungi diri sebelum membantu korban.</string>
+    <string name="cat_accident_phone">110</string>
+    <string-array name="cat_accident_steps">
+        <item>Berhenti di tempat aman dan nyalakan lampu hazard. Jangan berdiri di jalur lalu lintas.</item>
+        <item>Beri peringatan kepada pengguna jalan lain dari tempat aman.</item>
+        <item>Hubungi polisi di 110; jika ada korban, hubungi ambulans di 118.</item>
+        <item>Jangan memindahkan korban kecuali ada bahaya langsung dan jangan melepas helm.</item>
+        <item>Tunggu petugas dan jelaskan lokasi serta kondisi korban.</item>
+    </string-array>
+
+    <!-- Bencana Alam -->
+    <string name="cat_disaster_title">Bencana Alam</string>
+    <string name="cat_disaster_desc">Kejadian alam seperti gempa bumi, banjir, tanah longsor, atau angin kencang yang mengancam keselamatan Jiwa dan pemukiman.</string>
+    <string name="cat_disaster_full_desc">Gempa bumi, banjir, longsor, dan cuaca ekstrem memerlukan tindakan sesuai ancaman di lokasi. Ikuti informasi serta arahan resmi petugas.</string>
+    <string name="cat_disaster_phone">115</string>
+    <string-array name="cat_disaster_steps">
+        <item>Saat gempa, berlindung di bawah meja kokoh, lindungi kepala, dan menjauh dari kaca.</item>
+        <item>Saat banjir, menuju tempat tinggi; jangan berjalan atau berkendara menerobos arus.</item>
+        <item>Jauhi bangunan rusak, lereng rawan longsor, dan kabel listrik putus.</item>
+        <item>Ikuti informasi resmi serta arahan petugas setempat.</item>
+        <item>Siapkan air, obat, dokumen penting, senter, dan alat komunikasi.</item>
+    </string-array>
+
+    <!-- Detail Activity -->
+    <string name="detail_title">Detail Tanggap Darurat</string>
+</resources>
