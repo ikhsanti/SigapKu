@@ -16,10 +16,34 @@
 
         <!-- Background color -->
         <item name="android:windowBackground">@color/abu_terang</item>
+        <item name="android:navigationBarColor">@color/putih</item>
 
         <!-- Default Font Family -->
         <item name="fontFamily">@font/inter</item>
     </style>
 
     <style name="Theme.SigapKu" parent="Base.Theme.SigapKu" />
+
+    <style name="TextAppearance.SigapKu.ToolbarTitle" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:fontFamily">@font/poppins</item>
+    </style>
+
+    <style name="TextAppearance.SigapKu.Tab" parent="TextAppearance.Material3.TitleSmall">
+        <item name="android:fontFamily">@font/poppins</item>
+    </style>
+
+    <style name="Widget.SigapKu.Chip" parent="Widget.Material3.Chip.Filter">
+        <item name="android:checkable">true</item>
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="android:textFontWeight">500</item>
+        <item name="android:textColor">@color/chip_text</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="chipMinHeight">48dp</item>
+        <item name="chipCornerRadius">24dp</item>
+        <item name="chipBackgroundColor">@color/chip_background</item>
+        <item name="chipStrokeColor">@color/chip_stroke</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="checkedIconVisible">true</item>
+        <item name="checkedIconTint">@color/chip_checked_icon</item>
+    </style>
 </resources>

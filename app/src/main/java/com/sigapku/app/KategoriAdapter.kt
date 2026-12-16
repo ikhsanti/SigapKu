@@ -5,25 +5,28 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.core.content.ContextCompat
+import androidx.recyclerview.widget.DiffUtil
+import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.sigapku.app.databinding.ItemKategoriBinding
 
 class KategoriAdapter(
     private val onItemClick: (Kategori) -> Unit,
-) : RecyclerView.Adapter<KategoriAdapter.KategoriViewHolder>() {
+) : ListAdapter<Kategori, KategoriAdapter.KategoriViewHolder>(KategoriDiffCallback) {
 
-    private var kategoriList: List<Kategori> = emptyList()
-
-    class KategoriViewHolder(val binding: ItemKategoriBinding) :
-        RecyclerView.ViewHolder(binding.root)
+    class KategoriViewHolder(val binding: ItemKategoriBinding) : RecyclerView.ViewHolder(binding.root)
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): KategoriViewHolder {
-        val binding = ItemKategoriBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        val binding = ItemKategoriBinding.inflate(
+            LayoutInflater.from(parent.context),
+            parent,
+            false,
+        )
         return KategoriViewHolder(binding)
     }
 
     override fun onBindViewHolder(holder: KategoriViewHolder, position: Int) {
-        val kategori = kategoriList[position]
+        val kategori = getItem(position)
         with(holder.binding) {
             ivCategoryIcon.setImageResource(kategori.gambar)
             tvCategoryTitle.text = kategori.nama
@@ -35,11 +38,12 @@ class KategoriAdapter(
         }
     }
 
-    override fun getItemCount(): Int = kategoriList.size
+    private object KategoriDiffCallback : DiffUtil.ItemCallback<Kategori>() {
+        override fun areItemsTheSame(oldItem: Kategori, newItem: Kategori): Boolean =
+            oldItem.id == newItem.id
 
-    fun submitList(items: List<Kategori>) {
-        kategoriList = items
-        notifyDataSetChanged()
+        override fun areContentsTheSame(oldItem: Kategori, newItem: Kategori): Boolean =
+            oldItem == newItem
     }
 }
 

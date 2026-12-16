@@ -1,7 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.DIAL" />
+            <data android:scheme="tel" />
+        </intent>
+    </queries>
 
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <application
         android:allowBackup="true"
@@ -38,6 +46,39 @@
         <!-- DetailActivity -->
         <activity
             android:name=".DetailActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".WebViewActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".TipsSiagaActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".TasSiagaActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".pusatsiaga.PusatSiagaActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.catatan.CatatanKejadianActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.catatan.CatatanFormActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.gempa.GempaActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.tutorial.TutorialActivity"
             android:exported="false" />
 
     </application>

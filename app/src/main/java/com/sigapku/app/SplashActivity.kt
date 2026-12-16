@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.SystemBarStyle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -22,7 +23,13 @@ class SplashActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(getColor(R.color.merah_darurat)),
+            navigationBarStyle = SystemBarStyle.light(
+                getColor(R.color.putih),
+                getColor(R.color.putih),
+            ),
+        )
         binding = ActivitySplashBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
@@ -44,10 +51,13 @@ class SplashActivity : AppCompatActivity() {
         val pref = getSharedPreferences(PREF_NAME, MODE_PRIVATE)
         val isLogin = pref.getBoolean(KEY_IS_LOGIN, false)
 
-        val intent = if (isLogin) {
-            Intent(this, MainActivity::class.java)
-        } else {
-            Intent(this, LoginActivity::class.java)
+        val intent = when {
+            isLogin -> Intent(this, MainActivity::class.java)
+            SessionManager.isFirstTime(this) -> Intent(
+                this,
+                com.sigapku.app.ui.tutorial.TutorialActivity::class.java,
+            )
+            else -> Intent(this, LoginActivity::class.java)
         }
 
         startActivity(intent)

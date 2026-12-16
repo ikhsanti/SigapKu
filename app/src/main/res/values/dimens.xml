@@ -1,4 +1,5 @@
 <resources>
+    <dimen name="tips_step_spacing">12dp</dimen>
     <dimen name="detail_step_line_spacing">6dp</dimen>
     <dimen name="detail_step_spacing">8dp</dimen>
     <dimen name="private_contact_card_radius">14dp</dimen>

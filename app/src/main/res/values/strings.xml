@@ -2,6 +2,272 @@
 <resources>
     <string name="app_name">SigapKu</string>
     <string name="app_tagline">Tanggap Darurat &amp; Keselamatan</string>
+    <string name="home_greeting">Halo, %1$s</string>
+    <string name="emergency_service_hours">Layanan Siaga 24/7</string>
+    <string name="emergency_hotline_numbers">112 / 113 / 118</string>
+    <string name="emergency_hotline_description">Hubungi nomor darurat %1$s</string>
+    <string name="emergency_number_picker_title">Pilih nomor darurat</string>
+    <string name="emergency_phone_unavailable">Aplikasi telepon tidak tersedia</string>
+    <string name="call_number_accessibility">Buka dialer untuk nomor %1$s</string>
+    <string name="home_menu_categories">Kategori Darurat</string>
+    <string name="home_menu_contacts">Kontak Darurat</string>
+    <string name="home_menu_earthquake">Gempa Terkini</string>
+    <string name="home_menu_info">Info Resmi</string>
+    <string name="home_menu_go_bag">Tas Siaga</string>
+    <string name="home_menu_tips">Tips Siaga</string>
+    <string name="home_menu_pusat_siaga">Pusat Siaga</string>
+    <string name="home_menu_categories_description">Gulir ke daftar kategori darurat</string>
+    <string name="home_menu_contacts_description">Buka tab Kontak Darurat</string>
+    <string name="home_menu_earthquake_description">Informasi gempa terkini, segera hadir</string>
+    <string name="home_menu_info_description">Buka tab Info Resmi</string>
+    <string name="home_menu_go_bag_description">Buka halaman Checklist Tas Siaga</string>
+    <string name="home_menu_tips_description">Buka halaman Tips Siaga</string>
+    <string name="home_menu_pusat_siaga_description">Buka halaman Pusat Siaga</string>
+    <string name="home_menu_catatan">Catatan Kejadian</string>
+    <string name="home_menu_catatan_description">Buka jurnal Catatan Kejadian</string>
+    <string name="catatan_title">Catatan Kejadian</string>
+    <string name="catatan_add_title">Tambah Catatan</string>
+    <string name="catatan_edit_title">Edit Catatan</string>
+    <string name="catatan_empty">Belum ada catatan kejadian</string>
+    <string name="catatan_add_accessibility">Tambah catatan kejadian</string>
+    <string name="catatan_back_accessibility">Kembali</string>
+    <string name="catatan_logo_description">Logo SigapKu</string>
+    <string name="catatan_delete_accessibility">Hapus catatan</string>
+    <string name="catatan_edit_accessibility">Edit catatan</string>
+    <string name="catatan_location_icon_description">Lokasi kejadian</string>
+    <string name="catatan_delete_title">Hapus Catatan</string>
+    <string name="catatan_delete_message">Yakin ingin menghapus catatan ini?</string>
+    <string name="catatan_confirm">Ya</string>
+    <string name="cancel">Batal</string>
+    <string name="catatan_save">Simpan</string>
+    <string name="catatan_update">Perbarui</string>
+    <string name="catatan_required_toast">Isi semua kolom!</string>
+    <string name="catatan_save_failed">Gagal menyimpan catatan</string>
+    <string name="catatan_delete_failed">Gagal menghapus catatan</string>
+    <string name="catatan_load_failed">Gagal memuat</string>
+    <string name="catatan_update_failed">Gagal memperbarui catatan</string>
+    <string name="catatan_request_failed">Permintaan gagal (kode %1$d)</string>
+    <string name="catatan_retry">Coba Lagi</string>
+    <string name="catatan_time_unavailable">Waktu tidak tersedia</string>
+    <string name="catatan_selection_required">Pilih kategori dan tingkat bahaya</string>
+    <string name="catatan_offline_mode">Mode offline: menampilkan data tersimpan</string>
+    <string name="catatan_need_internet">Perlu koneksi internet</string>
+    <string name="gempa_title">Gempa Terkini</string>
+    <string name="gempa_back_accessibility">Kembali</string>
+    <string name="gempa_logo_description">Logo SigapKu</string>
+    <string name="gempa_empty">Belum ada data gempa terkini</string>
+    <string name="gempa_load_failed">Gagal memuat data gempa. Periksa koneksi internet Anda.</string>
+    <string name="gempa_retry">Coba Lagi</string>
+    <string name="gempa_source">Sumber: BMKG</string>
+    <string name="gempa_magnitude_unit">SR</string>
+    <string name="gempa_data_unavailable">-</string>
+    <string name="gempa_depth_value">Kedalaman: %1$s</string>
+    <string name="gempa_detail_title">Detail Gempa Bumi</string>
+    <string name="gempa_detail_magnitude">Magnitudo: %1$s SR</string>
+    <string name="gempa_detail_time">Waktu: %1$s</string>
+    <string name="gempa_detail_depth">Kedalaman: %1$s</string>
+    <string name="gempa_detail_coordinates">Koordinat: %1$s</string>
+    <string name="gempa_detail_potential">Potensi: %1$s</string>
+    <string name="gempa_view_on_map">Lihat di Peta</string>
+    <string name="gempa_close">Tutup</string>
+    <string name="gempa_coordinates_unavailable">Koordinat gempa tidak tersedia</string>
+    <string name="gempa_map_app_unavailable">Aplikasi peta tidak tersedia di perangkat ini</string>
+
+    <!-- Tutorial / Onboarding -->
+    <string name="profile_view_tutorial">Lihat Tutorial</string>
+    <string name="tutorial_skip">Lewati</string>
+    <string name="tutorial_back">Kembali</string>
+    <string name="tutorial_next">Lanjut</string>
+    <string name="tutorial_start">Mulai Sekarang</string>
+    <string name="tutorial_done">Selesai</string>
+    <string name="tutorial_page_counter">%1$d / %2$d</string>
+    <string name="tutorial_illustration_desc">Ilustrasi %1$s</string>
+    <string name="tutorial_point_icon_desc">Poin fitur</string>
+
+    <string name="tutorial_slide1_title">Selamat Datang di SigapKu</string>
+    <string name="tutorial_slide1_desc">Aplikasi keselamatan dan tanggap darurat untuk membantu Anda siap menghadapi situasi kritis.</string>
+    <string name="tutorial_slide1_point1">Panduan darurat terstruktur dalam satu aplikasi</string>
+    <string name="tutorial_slide1_point2">Akses cepat ke layanan dan informasi resmi</string>
+
+    <string name="tutorial_slide2_title">Pilih Kategori Darurat</string>
+    <string name="tutorial_slide2_desc">Temukan penanganan yang sesuai dengan cepat melalui menu grid, daftar kategori, filter chip, dan pencarian.</string>
+    <string name="tutorial_slide2_point1">Menu grid untuk akses fitur utama</string>
+    <string name="tutorial_slide2_point2">Filter chip kategori dan tingkat bahaya</string>
+    <string name="tutorial_slide2_point3">Pencarian kategori darurat secara instan</string>
+
+    <string name="tutorial_slide3_title">Panduan Penanganan Cepat</string>
+    <string name="tutorial_slide3_desc">Setiap kategori dilengkapi indikator tingkat bahaya dan langkah penanganan yang jelas.</string>
+    <string name="tutorial_slide3_point1">Badge warna untuk mengenali tingkat bahaya</string>
+    <string name="tutorial_slide3_point2">Langkah penanganan bernomor yang mudah diikuti</string>
+
+    <string name="tutorial_slide4_title">SOS dan Kontak Darurat</string>
+    <string name="tutorial_slide4_desc">Kirim sinyal darurat dan hubungi layanan resmi atau keluarga saat kondisi mendesak.</string>
+    <string name="tutorial_slide4_point1">Tombol SOS untuk membagikan titik lokasi</string>
+    <string name="tutorial_slide4_point2">Hotline cepat 112/113/118 dan kontak darurat resmi</string>
+    <string name="tutorial_slide4_point3">Simpan hingga 3 kontak pribadi pilihan Anda</string>
+
+    <string name="tutorial_slide5_title">Catatan, Gempa, dan Info Resmi</string>
+    <string name="tutorial_slide5_desc">Pantau kondisi sekitar, catat kejadian, dan akses sumber informasi terpercaya.</string>
+    <string name="tutorial_slide5_point1">Catatan Kejadian online dengan cache lokal</string>
+    <string name="tutorial_slide5_point2">Pantau Gempa Terkini dari BMKG</string>
+    <string name="tutorial_slide5_point3">Pusat Siaga dan informasi resmi lewat WebView</string>
+    <string name="catatan_pin_accessibility">Sematkan catatan</string>
+    <string name="catatan_unpin_accessibility">Lepas sematan catatan</string>
+    <string name="catatan_title_label">Judul kejadian</string>
+    <string name="catatan_location_label">Lokasi kejadian</string>
+    <string name="catatan_description_label">Deskripsi</string>
+    <string name="catatan_title_required">Judul kejadian wajib diisi</string>
+    <string name="catatan_location_required">Lokasi kejadian wajib diisi</string>
+    <string name="catatan_description_required">Deskripsi wajib diisi</string>
+    <string name="catatan_category_label">Kategori</string>
+    <string name="catatan_danger_label">Tingkat Bahaya</string>
+    <string name="catatan_category_fire">Kebakaran</string>
+    <string name="catatan_category_medical">Darurat Medis</string>
+    <string name="catatan_category_accident">Kecelakaan</string>
+    <string name="catatan_category_disaster">Bencana Alam</string>
+    <string name="catatan_category_other">Lainnya</string>
+    <string name="catatan_danger_critical">Kritis</string>
+    <string name="catatan_danger_very_high">Sangat Tinggi</string>
+    <string name="catatan_danger_high">Tinggi</string>
+    <string name="catatan_danger_medium">Sedang</string>
+    <string name="pusat_siaga_title">Pusat Siaga</string>
+    <string name="pusat_siaga_tab_panduan">Panduan</string>
+    <string name="pusat_siaga_tab_peringatan">Peringatan</string>
+    <string name="pusat_siaga_tab_perlengkapan">Perlengkapan</string>
+    <string name="pusat_siaga_first_steps_title">Langkah Pertama Saat Darurat</string>
+    <string name="pusat_siaga_step_stay_calm">(1) Tetap tenang</string>
+    <string name="pusat_siaga_step_secure_area">(2) Amankan diri dan sekitar</string>
+    <string name="pusat_siaga_step_call_emergency">(3) Hubungi 112/113/118</string>
+    <string name="pusat_siaga_step_help_safely">(4) Bantu sesuai kemampuan</string>
+    <string name="pusat_siaga_coming_soon">Segera hadir</string>
+    <string name="perlengkapan_filter_all">Semua</string>
+    <string name="perlengkapan_filter_first_aid">P3K</string>
+    <string name="perlengkapan_filter_lighting">Penerangan</string>
+    <string name="perlengkapan_filter_communication">Komunikasi</string>
+    <string name="perlengkapan_filter_documents">Dokumen</string>
+    <string name="perlengkapan_empty">Tidak ada perlengkapan dalam kategori ini.</string>
+    <string name="perlengkapan_selected">Anda memilih %1$s</string>
+    <string name="perlengkapan_image_description">Gambar perlengkapan tas siaga</string>
+    <string name="perlengkapan_image_description_named">Gambar %1$s</string>
+    <string name="perlengkapan_category_basic">Kebutuhan Dasar</string>
+    <string name="perlengkapan_category_general">Perlengkapan Umum</string>
+    <string name="perlengkapan_air">Air Minum</string>
+    <string name="perlengkapan_first_aid">Kotak P3K</string>
+    <string name="perlengkapan_flashlight">Senter</string>
+    <string name="perlengkapan_power_bank">Power Bank</string>
+    <string name="perlengkapan_radio">Radio Portabel</string>
+    <string name="perlengkapan_whistle">Peluit</string>
+    <string name="perlengkapan_mask">Masker</string>
+    <string name="perlengkapan_blanket">Selimut Darurat</string>
+    <string name="perlengkapan_raincoat">Jas Hujan</string>
+    <string name="perlengkapan_food">Makanan Instan</string>
+    <string name="perlengkapan_medicine">Obat Pribadi</string>
+    <string name="perlengkapan_documents">Dokumen Penting</string>
+    <string name="perlengkapan_rope">Tali Serbaguna</string>
+    <string name="perlengkapan_lighter">Korek Tahan Air</string>
+    <string name="perlengkapan_cash">Uang Tunai</string>
+    <string name="perlengkapan_clothes">Pakaian Ganti</string>
+    <string name="perlengkapan_gloves">Sarung Tangan</string>
+    <string name="perlengkapan_spare_power_bank">Powerbank Cadangan</string>
+    <string name="perlengkapan_batteries">Baterai</string>
+    <string name="perlengkapan_evacuation_map">Peta Evakuasi</string>
+    <string name="perlengkapan_desc_water">Simpan air minum dalam kemasan tertutup untuk kebutuhan darurat.</string>
+    <string name="perlengkapan_desc_first_aid">Isi dengan kasa, plester, antiseptik, dan perlengkapan pertolongan pertama.</string>
+    <string name="perlengkapan_desc_flashlight">Gunakan untuk penerangan saat listrik padam atau evakuasi malam hari.</string>
+    <string name="perlengkapan_desc_power_bank">Jaga ponsel tetap menyala untuk komunikasi dan informasi darurat.</string>
+    <string name="perlengkapan_desc_radio">Pantau informasi dan arahan resmi saat jaringan seluler terganggu.</string>
+    <string name="perlengkapan_desc_whistle">Gunakan untuk memberi tanda dan meminta bantuan saat terjebak.</string>
+    <string name="perlengkapan_desc_mask">Bantu melindungi pernapasan dari debu dan asap ringan.</string>
+    <string name="perlengkapan_desc_blanket">Bantu menjaga suhu tubuh saat berada di tempat pengungsian.</string>
+    <string name="perlengkapan_desc_raincoat">Lindungi tubuh dari hujan selama perjalanan evakuasi.</string>
+    <string name="perlengkapan_desc_food">Pilih makanan tahan lama dan mudah dikonsumsi.</string>
+    <string name="perlengkapan_desc_medicine">Bawa obat rutin dan catatan dosis sesuai kebutuhan pribadi.</string>
+    <string name="perlengkapan_desc_documents">Simpan salinan dokumen penting dalam wadah kedap air.</string>
+    <string name="perlengkapan_desc_rope">Tali serbaguna dapat membantu mengikat atau mengamankan barang.</string>
+    <string name="perlengkapan_desc_lighter">Simpan korek tahan air dengan aman dan jauh dari anak-anak.</string>
+    <string name="perlengkapan_desc_cash">Sediakan uang tunai secukupnya untuk kebutuhan saat layanan digital terganggu.</string>
+    <string name="perlengkapan_desc_clothes">Siapkan pakaian kering yang nyaman untuk setiap anggota keluarga.</string>
+    <string name="perlengkapan_desc_gloves">Gunakan sarung tangan sebagai pelindung saat membantu dengan aman.</string>
+    <string name="perlengkapan_desc_spare_power_bank">Simpan sumber daya cadangan dan pastikan terisi sebelum dibutuhkan.</string>
+    <string name="perlengkapan_desc_batteries">Sediakan baterai cadangan yang sesuai dengan alat penerangan.</string>
+    <string name="perlengkapan_desc_evacuation_map">Tandai rute aman dan titik kumpul yang telah disepakati.</string>
+    <string name="peringatan_icon_description">Ikon peringatan dini</string>
+    <string name="peringatan_icon_description_named">Peringatan %1$s</string>
+    <string name="peringatan_selected">Peringatan: %1$s</string>
+    <string name="peringatan_level_waspada">Waspada</string>
+    <string name="peringatan_level_siaga">Siaga</string>
+    <string name="peringatan_level_awas">Awas</string>
+    <string name="peringatan_weather_title">Cuaca Ekstrem</string>
+    <string name="peringatan_weather_description">Waspadai hujan lebat dan angin kencang. Hindari berteduh di bawah pohon atau papan reklame.</string>
+    <string name="peringatan_flood_title">Potensi Banjir</string>
+    <string name="peringatan_flood_description">Tinggi muka air berpotensi meningkat. Pindahkan barang penting ke tempat lebih tinggi dan ikuti arahan petugas.</string>
+    <string name="peringatan_aftershock_title">Gempa Susulan</string>
+    <string name="peringatan_aftershock_description">Tetap di area terbuka dan jauhi bangunan yang mengalami kerusakan.</string>
+    <string name="peringatan_forest_fire_title">Kebakaran Hutan</string>
+    <string name="peringatan_forest_fire_description">Asap terpantau di sekitar area rawan. Tutup jendela dan ikuti informasi resmi setempat.</string>
+    <string name="peringatan_time_morning">Hari ini, 08.00</string>
+    <string name="peringatan_time_noon">Hari ini, 10.30</string>
+    <string name="peringatan_time_afternoon">Hari ini, 13.15</string>
+    <string name="peringatan_time_evening">Hari ini, 16.00</string>
+    <string name="feature_coming_soon">Segera hadir</string>
+    <string name="tips_toolbar_title">Tips Siaga</string>
+    <string name="tips_close">Tutup</string>
+    <string name="tips_item_accessibility">%1$s. %2$s</string>
+    <string name="tips_numbered_step">%1$d. %2$s</string>
+    <string name="tips_bag_title">Tas Siaga Bencana</string>
+    <string name="tips_bag_short">Siapkan kebutuhan dasar untuk bertahan sementara saat evakuasi.</string>
+    <string name="tips_bag_full">Simpan tas siaga di tempat yang mudah dijangkau seluruh anggota keluarga. Sesuaikan isi dengan kebutuhan bayi, lansia, penyandang disabilitas, dan kondisi kesehatan keluarga. Periksa dan ganti barang yang kedaluwarsa secara berkala.</string>
+    <string-array name="tips_bag_steps">
+        <item>Masukkan air minum, makanan tahan lama, obat rutin, dan perlengkapan P3K.</item>
+        <item>Sertakan senter, baterai cadangan, radio, peluit, masker, dan pengisi daya/power bank.</item>
+        <item>Simpan salinan dokumen penting, uang tunai, pakaian ganti, serta kebutuhan khusus keluarga dalam kantong kedap air.</item>
+        <item>Letakkan tas dekat jalur keluar dan tinjau isinya secara berkala.</item>
+    </string-array>
+    <string name="tips_route_title">Jalur Evakuasi</string>
+    <string name="tips_route_short">Kenali jalan keluar aman dari rumah, sekolah, dan tempat kerja.</string>
+    <string name="tips_route_full">Rencanakan lebih dari satu jalur keluar jika memungkinkan. Pastikan jalur tidak terhalang dan seluruh anggota keluarga mengetahui cara menuju tempat aman. Ikuti petunjuk evakuasi dan arahan petugas setempat.</string>
+    <string-array name="tips_route_steps">
+        <item>Kenali pintu keluar, tangga darurat, dan rute alternatif dari tempat yang sering dikunjungi.</item>
+        <item>Jaga jalur keluar tetap bebas dari barang yang menghalangi.</item>
+        <item>Saat kebakaran, gunakan tangga dan jangan memakai lift.</item>
+        <item>Berjalan tenang menuju area aman; jangan kembali mengambil barang.</item>
+    </string-array>
+    <string name="tips_meeting_title">Titik Kumpul</string>
+    <string name="tips_meeting_short">Tentukan lokasi aman agar keluarga dapat berkumpul setelah evakuasi.</string>
+    <string name="tips_meeting_full">Pilih titik kumpul yang mudah dikenali, cukup luas, dan jauh dari bangunan yang berpotensi runtuh, kabel listrik, serta bahaya lain. Tentukan juga satu lokasi alternatif dan cara menghubungi keluarga bila terpisah.</string>
+    <string-array name="tips_meeting_steps">
+        <item>Pilih tempat terbuka yang telah ditetapkan petugas atau pengelola setempat.</item>
+        <item>Sepakati lokasi alternatif dan kontak keluarga di luar area terdampak.</item>
+        <item>Pastikan anak-anak mengetahui nama titik kumpul dan siapa yang harus dihubungi.</item>
+        <item>Setelah tiba, lapor kepada petugas dan jangan meninggalkan lokasi tanpa memberi kabar.</item>
+    </string-array>
+    <string name="tips_first_aid_title">P3K Dasar</string>
+    <string name="tips_first_aid_short">Lindungi diri, minta bantuan, lalu berikan pertolongan sesuai kemampuan.</string>
+    <string name="tips_first_aid_full">Pertolongan pertama tidak menggantikan tenaga medis. Pastikan lokasi aman sebelum mendekati korban dan hubungi layanan darurat untuk kondisi berat. Jangan melakukan tindakan yang belum dikuasai atau memindahkan korban cedera berat kecuali ada bahaya langsung.</string>
+    <string-array name="tips_first_aid_steps">
+        <item>Periksa keamanan lokasi dan gunakan sarung tangan atau pelindung bila tersedia.</item>
+        <item>Panggil bantuan darurat (112 atau layanan setempat) dan jelaskan lokasi serta kondisi korban.</item>
+        <item>Untuk perdarahan, tekan luka dengan kain atau kasa bersih; jangan mencabut benda yang tertancap.</item>
+        <item>Jangan memberi makan/minum kepada korban tidak sadar; lakukan RJP hanya jika terlatih atau dipandu petugas.</item>
+    </string-array>
+    <string name="tips_fire_title">Alarm Asap dan APAR</string>
+    <string name="tips_fire_short">Deteksi dini, evakuasi lebih dulu, dan gunakan APAR hanya jika aman.</string>
+    <string name="tips_fire_full">Pasang alarm asap sesuai petunjuk produsen dan uji secara berkala. APAR hanya digunakan untuk api kecil yang belum menyebar, oleh orang yang mampu menggunakannya, dengan jalur keluar tetap di belakang. Jika ragu, segera evakuasi dan hubungi pemadam.</string>
+    <string-array name="tips_fire_steps">
+        <item>Pasang alarm asap di area yang disarankan produsen, lalu uji dan rawat secara berkala.</item>
+        <item>Jika alarm berbunyi atau terlihat asap, peringatkan orang lain dan segera evakuasi.</item>
+        <item>Gunakan APAR hanya pada api kecil, setelah mengetahui cara pakai dan memastikan jalan keluar aman.</item>
+        <item>Jangan gunakan air pada kebakaran listrik atau minyak; menjauh dan hubungi pemadam kebakaran 113.</item>
+    </string-array>
+    <string name="tips_numbers_title">Nomor Penting</string>
+    <string name="tips_numbers_short">Simpan nomor darurat dan alamat lokasi agar mudah disampaikan.</string>
+    <string name="tips_numbers_full">Simpan nomor layanan resmi dan kontak keluarga di ponsel maupun di kartu yang dapat dibawa. Ketersediaan layanan dapat berbeda menurut wilayah; pastikan nomor yang aktif di daerah Anda. Saat menelepon, jelaskan lokasi, jenis kejadian, dan jumlah orang yang membutuhkan bantuan.</string>
+    <string-array name="tips_numbers_steps">
+        <item>Catat nomor darurat umum 112 bila tersedia di wilayah Anda, serta nomor polisi 110 dan pemadam 113.</item>
+        <item>Simpan nomor ambulans/layanan kesehatan setempat, Basarnas 115, dan kontak BPBD daerah.</item>
+        <item>Tambahkan kontak keluarga dan alamat rumah dalam format yang mudah dibacakan.</item>
+        <item>Gunakan layanan darurat hanya untuk kejadian yang membutuhkan bantuan segera.</item>
+    </string-array>
 
     <!-- Login Activity -->
     <string name="login_title">Masuk SigapKu</string>
@@ -27,11 +293,19 @@
     <string name="nav_home">Beranda</string>
     <string name="nav_contacts">Kontak</string>
     <string name="nav_profile">Profil</string>
+    <string name="nav_info">Info</string>
     <string name="preference_username_key">username</string>
     <string name="login_success">Login Berhasil. Selamat datang, %1$s!</string>
     <string name="search_categories">Cari kategori</string>
     <string name="search_categories_hint">Cari kategori darurat</string>
     <string name="category_image_description">Ilustrasi kategori darurat</string>
+    <string name="category_filter_title">Kategori</string>
+    <string name="category_filter_all">Semua</string>
+    <string name="category_filter_accident">Kecelakaan</string>
+    <string name="danger_filter_title">Tingkat bahaya</string>
+    <string name="category_result_count">Menampilkan %1$d kategori</string>
+    <string name="reset_filter">Reset filter</string>
+    <string name="empty_category_result">Tidak ada kategori yang cocok</string>
     <string name="danger_critical">Kritis</string>
     <string name="danger_very_high">Sangat Tinggi</string>
     <string name="danger_high">Tinggi</string>
@@ -84,10 +358,29 @@
     <string name="private_contact_remove">Hapus</string>
     <string name="btn_add">Tambah</string>
     <string name="emergency_contacts_title">Kontak Darurat</string>
+    <string name="webview_error_title">Tidak ada koneksi</string>
+    <string name="webview_error_message">Periksa koneksi internet Anda, lalu coba muat halaman kembali.</string>
+    <string name="webview_load_failed">Halaman gagal dimuat. Periksa alamat atau coba lagi nanti.</string>
+    <string name="webview_https_required">URL non-HTTPS diblokir.</string>
+    <string name="webview_retry">Coba Lagi</string>
+    <string name="webview_invalid_url">Halaman ini tidak dapat dibuka karena alamat tidak aman.</string>
+    <string name="webview_no_url">Alamat halaman tidak tersedia.</string>
+    <string name="webview_error_description">Ikon koneksi internet tidak tersedia</string>
+    <string name="info_title">Sumber Informasi Resmi</string>
+    <string name="info_subtitle">Pilih sumber resmi untuk melihat informasi terbaru.</string>
+    <string name="info_bmkg_title">BMKG</string>
+    <string name="info_bmkg_description">Informasi cuaca dan gempa bumi</string>
+    <string name="info_bmkg_url">https://www.bmkg.go.id</string>
+    <string name="info_bnpb_title">BNPB</string>
+    <string name="info_bnpb_description">Informasi kebencanaan</string>
+    <string name="info_bnpb_url">https://bnpb.go.id</string>
+    <string name="info_kemkes_title">Kementerian Kesehatan</string>
+    <string name="info_kemkes_description">Informasi kesehatan</string>
+    <string name="info_kemkes_url">https://www.kemkes.go.id</string>
 
     <!-- Logout Confirmation Dialog -->
     <string name="dialog_logout_title">Konfirmasi Log Out</string>
-    <string name="dialog_logout_message">Apakah Anda yakin ingin keluar?</string>
+    <string name="dialog_logout_message">Apakah Anda yakin ingin keluar dari SigapKu?</string>
     <string name="dialog_logout_positive">Log Out</string>
     <string name="dialog_logout_negative">Batal</string>
 
@@ -146,4 +439,51 @@
 
     <!-- Detail Activity -->
     <string name="detail_title">Detail Tanggap Darurat</string>
+
+    <!-- Checklist Tas Siaga -->
+    <string name="tas_siaga_title">Checklist Tas Siaga</string>
+    <string name="tas_siaga_back_accessibility">Kembali</string>
+    <string name="tas_siaga_icon_description">Ikon tas siaga</string>
+    <string name="tas_siaga_progress">%1$d dari %2$d item siap</string>
+    <string name="tas_siaga_complete_message">Tas siaga kamu sudah lengkap!</string>
+    <string name="tas_siaga_reset">Reset Checklist</string>
+    <string name="tas_siaga_reset_dialog_title">Reset Checklist</string>
+    <string name="tas_siaga_reset_dialog_message">Hapus semua centang?</string>
+    <string name="tas_siaga_reset_yes">Ya</string>
+    <string name="tas_siaga_reset_cancel">Batal</string>
+
+    <string name="tas_siaga_cat_documents">Dokumen</string>
+    <string name="tas_siaga_cat_food_water">Air dan Makanan</string>
+    <string name="tas_siaga_cat_first_aid">P3K dan Obat</string>
+    <string name="tas_siaga_cat_lighting_comm">Penerangan dan Komunikasi</string>
+    <string name="tas_siaga_cat_other">Perlengkapan Lain</string>
+
+    <string name="tas_siaga_item_dokumen_name">Fotokopi KTP/KK/Ijazah</string>
+    <string name="tas_siaga_item_dokumen_desc">Simpan salinan dokumen penting dalam plastik kedap air.</string>
+    <string name="tas_siaga_item_uang_tunai_name">Uang Tunai</string>
+    <string name="tas_siaga_item_uang_tunai_desc">Siapkan uang pecahan kecil untuk kebutuhan darurat saat ATM mati.</string>
+    <string name="tas_siaga_item_air_minum_name">Air Minum</string>
+    <string name="tas_siaga_item_air_minum_desc">Minimal 2–3 liter per orang per hari dalam kemasan tertutup.</string>
+    <string name="tas_siaga_item_makanan_name">Makanan Instan / Biskuit</string>
+    <string name="tas_siaga_item_makanan_desc">Makanan tahan lama berenergi tinggi yang siap dikonsumsi.</string>
+    <string name="tas_siaga_item_p3k_name">Kotak P3K</string>
+    <string name="tas_siaga_item_p3k_desc">Berisi plester, perban, kasa steril, antiseptik, dan gunting kecil.</string>
+    <string name="tas_siaga_item_obat_name">Obat Pribadi</string>
+    <string name="tas_siaga_item_obat_desc">Obat rutin keluarga beserta catatan dosis dan resep dokter.</string>
+    <string name="tas_siaga_item_masker_name">Masker</string>
+    <string name="tas_siaga_item_masker_desc">Pelindung saluran napas dari debu reruntuhan dan asap.</string>
+    <string name="tas_siaga_item_senter_name">Senter</string>
+    <string name="tas_siaga_item_senter_desc">Penerangan darurat beserta baterai cadangan saat listrik padam.</string>
+    <string name="tas_siaga_item_powerbank_name">Power Bank</string>
+    <string name="tas_siaga_item_powerbank_desc">Pastikan terisi penuh untuk menjaga ponsel tetap menyala.</string>
+    <string name="tas_siaga_item_radio_name">Radio Portabel</string>
+    <string name="tas_siaga_item_radio_desc">Memantau siaran informasi resmi saat jaringan seluler terganggu.</string>
+    <string name="tas_siaga_item_peluit_name">Peluit</string>
+    <string name="tas_siaga_item_peluit_desc">Alat penanda posisi untuk meminta pertolongan bila terjebak.</string>
+    <string name="tas_siaga_item_selimut_name">Selimut Darurat</string>
+    <string name="tas_siaga_item_selimut_desc">Menjaga suhu tubuh tetap hangat di pengungsian.</string>
+    <string name="tas_siaga_item_jas_hujan_name">Jas Hujan</string>
+    <string name="tas_siaga_item_jas_hujan_desc">Melindungi tubuh dari hujan dan angin saat evakuasi.</string>
+    <string name="tas_siaga_item_pakaian_name">Pakaian Ganti</string>
+    <string name="tas_siaga_item_pakaian_desc">Pakaian kering dan nyaman untuk kebutuhan darurat.</string>
 </resources>

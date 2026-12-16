@@ -1,7 +1,9 @@
 package com.sigapku.app
 
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.util.Patterns
 import android.view.Gravity
 import android.view.LayoutInflater
@@ -43,9 +45,17 @@ class ProfilFragment : Fragment() {
         loadPrivateContacts()
         renderPrivateContacts()
         binding.btnAddPrivateContact.setOnClickListener { addPrivateContact() }
-        binding.btnProfileLogout.setOnClickListener {
-            (activity as? MainActivity)?.showLogoutDialog()
+        binding.btnProfileTutorial.setOnClickListener {
+            startActivity(
+                Intent(requireContext(), com.sigapku.app.ui.tutorial.TutorialActivity::class.java)
+                    .putExtra(com.sigapku.app.ui.tutorial.TutorialActivity.EXTRA_FROM_SETTINGS, true),
+            )
         }
+        binding.btnProfileLogout.setOnClickListener {
+            Log.d("SigapKu", "Logout diklik")
+            SessionManager.confirmLogout(requireActivity())
+        }
+        binding.btnProfileLogout.bringToFront()
     }
 
     private fun loadPrivateContacts() {

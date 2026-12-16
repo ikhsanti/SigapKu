@@ -40,13 +40,34 @@
     <color name="danger_high">#D32F2F</color>
     <color name="danger_high_bg">#FFEBEE</color>
     <color name="danger_medium">#F9A825</color>
+    <color name="danger_critical">#B71C1C</color>
+    <color name="danger_very_high">#D32F2F</color>
+    <color name="danger_orange">#EF6C00</color>
+    <color name="danger_badge_text_light">#FFFFFF</color>
+    <color name="danger_badge_text_dark">#1A1A1A</color>
+    <color name="catatan_badge_background">#FFEBEE</color>
+    <color name="catatan_badge_text">@color/merah_darurat_dark</color>
     <color name="bottom_nav_inactive">#666666</color>
     <color name="text_secondary">#666666</color>
     <color name="putih_80">#CCFFFFFF</color>
+    <color name="putih_70">#B3FFFFFF</color>
+    <color name="putih_25">#40FFFFFF</color>
+    <color name="chip_unselected_stroke">#BDBDBD</color>
+    <color name="chip_unselected_background">@color/putih</color>
+    <color name="header_transparent">#00000000</color>
+    <color name="putih_85">#D9FFFFFF</color>
 
     <!-- Category Icon Tint Backgrounds -->
     <color name="cat_fire_bg">#FFF0ED</color>
     <color name="cat_medical_bg">#E1F5FE</color>
     <color name="cat_accident_bg">#FFF3E0</color>
     <color name="cat_disaster_bg">#E8F5E9</color>
+    <color name="tip_orange">#FFF3E0</color>
+    <color name="tip_blue">#E3F2FD</color>
+    <color name="tip_green">#E8F5E9</color>
+    <color name="tip_purple">#F3E5F5</color>
+    <color name="tip_yellow">#FFFDE7</color>
+    <color name="tas_siaga_checked_text">#888888</color>
+    <color name="tas_siaga_complete_bg">#E8F5E9</color>
+    <color name="tas_siaga_card_stroke">#1F000000</color>
 </resources>

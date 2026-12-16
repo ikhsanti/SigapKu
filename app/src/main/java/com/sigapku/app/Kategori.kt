@@ -12,6 +12,7 @@ data class Kategori(
     val langkahPenanganan: List<String>,
     val nomorDarurat: String,
     val gambar: Int,
+    val jenis: JenisKategori,
 ) : Parcelable {
 
     private constructor(parcel: Parcel) : this(
@@ -23,6 +24,7 @@ data class Kategori(
         langkahPenanganan = parcel.createStringArrayList()!!,
         nomorDarurat = parcel.readString()!!,
         gambar = parcel.readInt(),
+        jenis = JenisKategori.valueOf(parcel.readString()!!),
     )
 
     override fun writeToParcel(parcel: Parcel, flags: Int) {
@@ -34,6 +36,7 @@ data class Kategori(
         parcel.writeStringList(langkahPenanganan)
         parcel.writeString(nomorDarurat)
         parcel.writeInt(gambar)
+        parcel.writeString(jenis.name)
     }
 
     override fun describeContents(): Int = 0
@@ -44,5 +47,12 @@ data class Kategori(
             override fun createFromParcel(parcel: Parcel): Kategori = Kategori(parcel)
             override fun newArray(size: Int): Array<Kategori?> = arrayOfNulls(size)
         }
+    }
+
+    enum class JenisKategori {
+        KEBAKARAN,
+        MEDIS,
+        KECELAKAAN,
+        BENCANA_ALAM,
     }
 }
