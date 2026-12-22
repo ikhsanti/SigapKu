@@ -3,6 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:background="@color/putih"
     android:orientation="vertical"
     android:padding="20dp">
 
@@ -11,52 +12,59 @@
         android:layout_height="wrap_content"
         android:fontFamily="@font/poppins"
         android:text="@string/emergency_number_picker_title"
-        android:textColor="@color/hitam_pekat"
-        android:textSize="18sp"
+        android:textColor="@color/text_slate_primary"
+        android:textSize="17sp"
         android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:fontFamily="@font/inter"
+        android:text="Ketuk nomor untuk langsung membuka panggilan telepon."
+        android:textColor="@color/text_slate_secondary"
+        android:textSize="12sp" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnEmergency112"
+        style="@style/Widget.Material3.Button.TonalButton"
         android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:layout_marginTop="12dp"
-        android:fontFamily="@font/inter"
-        android:text="@string/contact_general_number"
+        android:layout_height="50dp"
+        android:layout_marginTop="14dp"
+        android:fontFamily="@font/poppins"
+        android:text="112  —  Darurat Umum"
         android:textColor="@color/merah_darurat"
-        app:backgroundTint="@color/putih"
-        app:cornerRadius="24dp"
+        android:textStyle="bold"
+        app:backgroundTint="@color/brand_tint_soft"
+        app:cornerRadius="12dp"
         app:icon="@drawable/ic_phone_red"
-        app:iconTint="@color/merah_darurat"
-        app:strokeColor="@color/merah_darurat"
-        app:strokeWidth="1dp" />
+        app:iconTint="@color/merah_darurat" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnEmergency113"
+        style="@style/Widget.Material3.Button.OutlinedButton"
         android:layout_width="match_parent"
-        android:layout_height="48dp"
+        android:layout_height="50dp"
         android:layout_marginTop="8dp"
-        android:fontFamily="@font/inter"
-        android:text="@string/contact_fire_number"
-        android:textColor="@color/merah_darurat"
-        app:backgroundTint="@color/putih"
-        app:cornerRadius="24dp"
+        android:fontFamily="@font/poppins"
+        android:text="113  —  Pemadam Kebakaran"
+        android:textColor="@color/text_slate_primary"
+        app:cornerRadius="12dp"
         app:icon="@drawable/ic_phone_red"
         app:iconTint="@color/merah_darurat"
-        app:strokeColor="@color/merah_darurat"
-        app:strokeWidth="1dp" />
+        app:strokeColor="@color/card_subtle_stroke" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnEmergency118"
+        style="@style/Widget.Material3.Button.OutlinedButton"
         android:layout_width="match_parent"
-        android:layout_height="48dp"
+        android:layout_height="50dp"
         android:layout_marginTop="8dp"
-        android:fontFamily="@font/inter"
-        android:text="@string/contact_ambulance_number"
-        android:textColor="@color/merah_darurat"
-        app:backgroundTint="@color/putih"
-        app:cornerRadius="24dp"
+        android:fontFamily="@font/poppins"
+        android:text="118  —  Ambulans / Medis"
+        android:textColor="@color/text_slate_primary"
+        app:cornerRadius="12dp"
         app:icon="@drawable/ic_phone_red"
         app:iconTint="@color/merah_darurat"
-        app:strokeColor="@color/merah_darurat"
-        app:strokeWidth="1dp" />
+        app:strokeColor="@color/card_subtle_stroke" />
 </LinearLayout>

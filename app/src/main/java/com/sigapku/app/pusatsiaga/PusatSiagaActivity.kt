@@ -54,19 +54,6 @@ class PusatSiagaActivity : AppCompatActivity() {
             }
             tab.text = getString(titleRes)
             tab.icon = ContextCompat.getDrawable(this, iconRes)
-
-            when (position) {
-                0 -> tab.getOrCreateBadge().apply {
-                    isVisible = true
-                    backgroundColor = ContextCompat.getColor(this@PusatSiagaActivity, R.color.oranye_siaga)
-                }
-                1 -> tab.getOrCreateBadge().apply {
-                    isVisible = true
-                    number = PeringatanData.items(this@PusatSiagaActivity).size
-                    backgroundColor = ContextCompat.getColor(this@PusatSiagaActivity, R.color.oranye_siaga)
-                    badgeTextColor = ContextCompat.getColor(this@PusatSiagaActivity, R.color.putih)
-                }
-            }
         }.attach()
 
         binding.tabLayout.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
@@ -80,5 +67,28 @@ class PusatSiagaActivity : AppCompatActivity() {
                 if (tab.position == 1) tab.removeBadge()
             }
         })
+
+        val initialTab = intent.getIntExtra(EXTRA_INITIAL_TAB, 0).coerceIn(0, 2)
+        if (initialTab != 0) {
+            binding.viewPager.setCurrentItem(initialTab, false)
+        }
+    }
+
+    fun updateAlertBadge(count: Int) {
+        val alertTab = binding.tabLayout.getTabAt(1) ?: return
+        if (count > 0 && binding.viewPager.currentItem != 1) {
+            alertTab.getOrCreateBadge().apply {
+                isVisible = true
+                number = count
+                backgroundColor = ContextCompat.getColor(this@PusatSiagaActivity, R.color.oranye_siaga)
+                badgeTextColor = ContextCompat.getColor(this@PusatSiagaActivity, R.color.putih)
+            }
+        } else {
+            alertTab.removeBadge()
+        }
+    }
+
+    companion object {
+        const val EXTRA_INITIAL_TAB = "extra_initial_tab"
     }
 }

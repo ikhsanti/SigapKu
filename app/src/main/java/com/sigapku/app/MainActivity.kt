@@ -1,16 +1,16 @@
 package com.sigapku.app
 
-import android.content.Intent
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import android.widget.TextView
-import androidx.appcompat.widget.SearchView
-import androidx.activity.enableEdgeToEdge
 import androidx.activity.SystemBarStyle
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.SearchView
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updateLayoutParams
 import androidx.fragment.app.Fragment
 import com.sigapku.app.databinding.ActivityMainBinding
 
@@ -34,7 +34,7 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge(
-            statusBarStyle = SystemBarStyle.dark(getColor(R.color.header_transparent)),
+            statusBarStyle = SystemBarStyle.dark(getColor(R.color.merah_darurat)),
             navigationBarStyle = SystemBarStyle.light(
                 getColor(R.color.putih),
                 getColor(R.color.putih),
@@ -42,18 +42,33 @@ class MainActivity : AppCompatActivity() {
         )
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        val baseToolbarHeight = binding.toolbar.layoutParams.height
+        val baseToolbarTop = binding.toolbar.paddingTop
+        val baseBottomNavPad = binding.bottomNavigation.paddingBottom
+
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { _, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            binding.root.setPadding(systemBars.left, systemBars.top, systemBars.right, 0)
-            val navigationBarInsets = insets.getInsets(WindowInsetsCompat.Type.navigationBars())
+            binding.root.setPadding(systemBars.left, 0, systemBars.right, 0)
+            binding.toolbar.updateLayoutParams {
+                height = baseToolbarHeight + systemBars.top
+            }
+            binding.toolbar.setPaddingRelative(
+                binding.toolbar.paddingStart,
+                baseToolbarTop + systemBars.top,
+                binding.toolbar.paddingEnd,
+                binding.toolbar.paddingBottom,
+            )
             binding.bottomNavigation.setPadding(
                 binding.bottomNavigation.paddingLeft,
                 binding.bottomNavigation.paddingTop,
                 binding.bottomNavigation.paddingRight,
-                navigationBarInsets.bottom,
+                baseBottomNavPad + systemBars.bottom,
             )
             insets
         }
+        ViewCompat.requestApplyInsets(binding.root)
+
         setSupportActionBar(binding.toolbar)
         activeDestination = savedInstanceState?.getInt(KEY_SELECTED_DESTINATION) ?: R.id.navigation_home
         categorySearchQuery = savedInstanceState?.getString(KEY_SEARCH_QUERY).orEmpty()
@@ -140,10 +155,10 @@ class MainActivity : AppCompatActivity() {
     private fun showDestination(destinationId: Int) {
         val manager = supportFragmentManager
         val titles = mapOf(
-            R.id.navigation_home to getString(R.string.nav_home),
-            R.id.navigation_contacts to getString(R.string.nav_contacts),
+            R.id.navigation_home to getString(R.string.app_name),
+            R.id.navigation_info to "Pantau Bencana",
+            R.id.navigation_contacts to getString(R.string.emergency_contacts_title),
             R.id.navigation_profile to getString(R.string.nav_profile),
-            R.id.navigation_info to getString(R.string.nav_info),
         )
         val home = manager.findFragmentByTag(TAG_HOME) ?: BerandaFragment()
         val contacts = manager.findFragmentByTag(TAG_CONTACTS) ?: KontakDaruratFragment()
@@ -162,18 +177,11 @@ class MainActivity : AppCompatActivity() {
             else -> home
         }
         transaction.show(selected).commit()
-        supportActionBar?.title = titles[destinationId] ?: getString(R.string.nav_home)
-        if (destinationId == R.id.navigation_home || destinationId == R.id.navigation_profile) {
-            binding.toolbar.setBackgroundColor(getColor(R.color.header_transparent))
-        } else {
-            binding.toolbar.setBackgroundResource(R.drawable.bg_header_curved)
-        }
-        binding.toolbar.setTitleTextColor(getColor(R.color.putih))
+        supportActionBar?.title = titles[destinationId] ?: getString(R.string.app_name)
         invalidateOptionsMenu()
     }
 
     private fun addIfMissing(transaction: androidx.fragment.app.FragmentTransaction, fragment: Fragment, tag: String) {
         if (!fragment.isAdded) transaction.add(R.id.fragmentContainer, fragment, tag)
     }
-
 }

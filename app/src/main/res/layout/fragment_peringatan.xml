@@ -1,9 +1,124 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.recyclerview.widget.RecyclerView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/rvPeringatan"
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/abu_terang"
-    android:clipToPadding="false"
-    android:padding="12dp"
-    android:scrollbars="vertical" />
+    android:background="@color/surface_page">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- Sync status strip -->
+        <TextView
+            android:id="@+id/tvPeringatanSyncStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/status_info_bg"
+            android:fontFamily="@font/inter"
+            android:gravity="center"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="7dp"
+            android:text="Memuat peringatan dini Supabase &amp; BMKG..."
+            android:textColor="@color/status_info_text"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <!-- Filter Level Chips -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipToPadding="false"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="8dp"
+            android:scrollbars="none">
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chipGroupLevel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:chipSpacingHorizontal="6dp"
+                app:selectionRequired="true"
+                app:singleLine="true"
+                app:singleSelection="true">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipLevelAll"
+                    style="@style/Widget.SigapKu.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checked="true"
+                    android:text="Semua" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipLevelAwas"
+                    style="@style/Widget.SigapKu.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Awas" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipLevelSiaga"
+                    style="@style/Widget.SigapKu.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Siaga" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipLevelWaspada"
+                    style="@style/Widget.SigapKu.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Waspada" />
+            </com.google.android.material.chip.ChipGroup>
+        </HorizontalScrollView>
+
+        <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+            android:id="@+id/swipePeringatan"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvPeringatan"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:clipToPadding="false"
+                    android:paddingHorizontal="14dp"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="88dp"
+                    android:scrollbars="vertical" />
+
+                <TextView
+                    android:id="@+id/tvPeringatanEmpty"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:fontFamily="@font/inter"
+                    android:padding="24dp"
+                    android:text="Tidak ada peringatan untuk level ini."
+                    android:textColor="@color/text_secondary"
+                    android:textSize="14sp"
+                    android:visibility="gone" />
+            </FrameLayout>
+        </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+    </LinearLayout>
+
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/fabLaporPeringatan"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="16dp"
+        android:fontFamily="@font/poppins"
+        android:text="Lapor Kejadian"
+        android:textColor="@color/putih"
+        app:backgroundTint="@color/merah_darurat"
+        app:icon="@drawable/ic_add"
+        app:iconTint="@color/putih" />
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

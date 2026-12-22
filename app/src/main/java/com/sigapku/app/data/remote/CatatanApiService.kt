@@ -16,6 +16,7 @@ interface CatatanApiService {
     @GET("catatan_kejadian")
     suspend fun getCatatan(
         @Header("apikey") apiKey: String,
+        @Header("Authorization") bearer: String,
         @Query("select") select: String = "*",
         @Query("order") order: String = "id.desc",
     ): List<CatatanKejadian>
@@ -24,29 +25,33 @@ interface CatatanApiService {
     @GET("catatan_kejadian")
     suspend fun getCatatanById(
         @Header("apikey") apiKey: String,
+        @Header("Authorization") bearer: String,
         @Query("id") idFilter: String,
         @Query("select") select: String = "*",
     ): List<CatatanKejadian>
 
-    @Headers("Content-Profile: sigapku")
+    @Headers("Content-Profile: sigapku", "Prefer: return=minimal")
     @POST("catatan_kejadian")
     suspend fun addCatatan(
         @Header("apikey") apiKey: String,
+        @Header("Authorization") bearer: String,
         @Body catatan: Map<String, String>,
     ): Response<Unit>
 
-    @Headers("Content-Profile: sigapku")
+    @Headers("Content-Profile: sigapku", "Prefer: return=minimal")
     @PATCH("catatan_kejadian")
     suspend fun editCatatan(
         @Header("apikey") apiKey: String,
+        @Header("Authorization") bearer: String,
         @Query("id") idFilter: String,
         @Body catatan: Map<String, String>,
     ): Response<Unit>
 
-    @Headers("Content-Profile: sigapku")
+    @Headers("Content-Profile: sigapku", "Prefer: return=minimal")
     @DELETE("catatan_kejadian")
     suspend fun deleteCatatan(
         @Header("apikey") apiKey: String,
+        @Header("Authorization") bearer: String,
         @Query("id") idFilter: String,
     ): Response<Unit>
 }

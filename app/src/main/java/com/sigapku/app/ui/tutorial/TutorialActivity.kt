@@ -160,50 +160,32 @@ class TutorialActivity : AppCompatActivity() {
     private fun createSlides(): List<TutorialItem> = listOf(
         TutorialItem(
             ilustrasi = R.drawable.il_tutorial_welcome,
-            judul = getString(R.string.tutorial_slide1_title),
-            deskripsi = getString(R.string.tutorial_slide1_desc),
+            judul = "1. Siaga Sebelum Bencana",
+            deskripsi = "Bangun kesiapan pribadi dan keluarga sebelum keadaan darurat terjadi.",
             poin = listOf(
-                getString(R.string.tutorial_slide1_point1),
-                getString(R.string.tutorial_slide1_point2),
-            ),
-        ),
-        TutorialItem(
-            ilustrasi = R.drawable.il_tutorial_categories,
-            judul = getString(R.string.tutorial_slide2_title),
-            deskripsi = getString(R.string.tutorial_slide2_desc),
-            poin = listOf(
-                getString(R.string.tutorial_slide2_point1),
-                getString(R.string.tutorial_slide2_point2),
-                getString(R.string.tutorial_slide2_point3),
-            ),
-        ),
-        TutorialItem(
-            ilustrasi = R.drawable.il_tutorial_guide,
-            judul = getString(R.string.tutorial_slide3_title),
-            deskripsi = getString(R.string.tutorial_slide3_desc),
-            poin = listOf(
-                getString(R.string.tutorial_slide3_point1),
-                getString(R.string.tutorial_slide3_point2),
-            ),
-        ),
-        TutorialItem(
-            ilustrasi = R.drawable.il_tutorial_sos,
-            judul = getString(R.string.tutorial_slide4_title),
-            deskripsi = getString(R.string.tutorial_slide4_desc),
-            poin = listOf(
-                getString(R.string.tutorial_slide4_point1),
-                getString(R.string.tutorial_slide4_point2),
-                getString(R.string.tutorial_slide4_point3),
+                "Checklist Tas Siaga tersinkron cloud dengan pelacak kedaluwarsa",
+                "Simpan Kartu Medis Darurat & kontak keluarga terdekat",
+                "Pelajari panduan Tips Siaga untuk tingkatkan skor kesiapan",
             ),
         ),
         TutorialItem(
             ilustrasi = R.drawable.il_tutorial_info,
-            judul = getString(R.string.tutorial_slide5_title),
-            deskripsi = getString(R.string.tutorial_slide5_desc),
+            judul = "2. Pantau Kondisi Sekitar",
+            deskripsi = "Dapatkan informasi bencana terkini secara real-time dalam satu tab Pantau.",
             poin = listOf(
-                getString(R.string.tutorial_slide5_point1),
-                getString(R.string.tutorial_slide5_point2),
-                getString(R.string.tutorial_slide5_point3),
+                "Peringatan Dini wilayah & data Gempa Terkini resmi BMKG",
+                "Catat & laporkan kejadian sekitar otomatis dengan lokasi GPS",
+                "Akses langsung portal resmi BMKG, BNPB, dan Kemkes",
+            ),
+        ),
+        TutorialItem(
+            ilustrasi = R.drawable.il_tutorial_sos,
+            judul = "3. Tanggap Cepat Saat Darurat",
+            deskripsi = "Tetap tenang saat krisis dengan alat pertolongan yang siap bekerja bahkan offline.",
+            poin = listOf(
+                "Tombol SOS Countdown 3 detik kirim GPS & Kartu Medis",
+                "Alat Darurat Offline: Senter SOS Morse, Sirene SAR, & GPS Live",
+                "Akses 1-tap panggilan darurat 112/113/118 dan keluarga",
             ),
         ),
     )

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Siluet monokrom perisai dengan palang terpotong untuk Android 13+ themed icon -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M54,26 L76.5,35.3 C77.6,35.8 78.3,36.9 78.3,38.1 L78.3,52.7 C78.3,67.3 68.5,78.9 55.2,83.6 C54.4,83.9 53.6,83.9 52.8,83.6 C39.5,78.9 29.7,67.3 29.7,52.7 L29.7,38.1 C29.7,36.9 30.4,35.8 31.5,35.3 Z M51.3,42.5 h5.4 c1.2,0 2.1,0.9 2.1,2.1 v6.4 h6.4 c1.2,0 2.1,0.9 2.1,2.1 v5.4 c0,1.2 -0.9,2.1 -2.1,2.1 h-6.4 v6.4 c0,1.2 -0.9,2.1 -2.1,2.1 h-5.4 c-1.2,0 -2.1,-0.9 -2.1,-2.1 v-6.4 h-6.4 c-1.2,0 -2.1,-0.9 -2.1,-2.1 v-5.4 c0,-1.2 0.9,-2.1 2.1,-2.1 h6.4 v-6.4 c0,-1.2 0.9,-2.1 2.1,-2.1 Z" />
+</vector>

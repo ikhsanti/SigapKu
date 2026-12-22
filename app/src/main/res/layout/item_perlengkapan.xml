@@ -3,60 +3,74 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="4dp"
+    android:layout_margin="5dp"
     android:clickable="true"
     android:focusable="true"
     android:foreground="?attr/selectableItemBackground"
     app:cardBackgroundColor="@color/putih"
-    app:cardCornerRadius="14dp"
-    app:cardElevation="3dp">
+    app:cardCornerRadius="16dp"
+    app:cardElevation="2dp"
+    app:strokeColor="@color/card_subtle_stroke"
+    app:strokeWidth="1dp">
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="8dp">
+        android:orientation="vertical"
+        android:padding="12dp">
 
-        <ImageView
-            android:id="@+id/imgPerlengkapan"
-            android:layout_width="0dp"
-            android:layout_height="140dp"
+        <FrameLayout
+            android:id="@+id/flIconContainer"
+            android:layout_width="match_parent"
+            android:layout_height="88dp"
             android:background="@drawable/bg_perlengkapan_image_placeholder"
-            android:clipToOutline="true"
-            android:contentDescription="@string/perlengkapan_image_description"
-            android:scaleType="centerCrop"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            android:padding="14dp">
+
+            <ImageView
+                android:id="@+id/imgPerlengkapan"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_gravity="center"
+                android:contentDescription="@string/perlengkapan_image_description"
+                android:src="@drawable/ic_menu_bag"
+                app:tint="@color/merah_darurat" />
+
+            <TextView
+                android:id="@+id/tvStatusBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|end"
+                android:background="@drawable/bg_peringatan_badge"
+                android:fontFamily="@font/inter"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="3dp"
+                android:text="Siap ✓"
+                android:textColor="@color/putih"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+        </FrameLayout>
 
         <TextView
             android:id="@+id/tvNama"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="10dp"
             android:ellipsize="end"
             android:fontFamily="@font/poppins"
-            android:maxLines="2"
+            android:maxLines="1"
             android:textColor="@color/hitam_pekat"
             android:textSize="14sp"
-            android:textStyle="bold"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/imgPerlengkapan" />
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/tvKeterangan"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="3dp"
             android:ellipsize="end"
             android:fontFamily="@font/inter"
             android:maxLines="2"
             android:textColor="@color/text_secondary"
-            android:textSize="12sp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tvNama" />
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
+            android:textSize="12sp" />
+    </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

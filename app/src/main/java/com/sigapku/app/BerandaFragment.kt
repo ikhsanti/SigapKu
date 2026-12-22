@@ -4,29 +4,34 @@ import android.Manifest
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.content.res.ColorStateList
 import android.location.LocationManager
 import android.net.Uri
 import android.os.Bundle
-import android.graphics.Rect
+import android.os.CountDownTimer
 import android.provider.Settings
+import android.view.HapticFeedbackConstants
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import java.util.Locale
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
+import androidx.core.widget.NestedScrollView
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.core.widget.NestedScrollView
 import com.google.android.gms.location.LocationServices
+import com.google.android.gms.location.Priority
+import com.google.android.gms.tasks.CancellationTokenSource
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.snackbar.Snackbar
-import com.google.android.material.chip.Chip
 import com.sigapku.app.databinding.BottomSheetEmergencyNumbersBinding
+import com.sigapku.app.databinding.BottomSheetSosCountdownBinding
 import com.sigapku.app.databinding.FragmentBerandaBinding
 import com.sigapku.app.pusatsiaga.PusatSiagaActivity
+import com.sigapku.app.ui.catatan.CatatanKejadianActivity
+import java.util.Locale
 
 class BerandaFragment : Fragment() {
 
@@ -36,8 +41,12 @@ class BerandaFragment : Fragment() {
     private lateinit var viewModel: BerandaViewModel
     private var updatingChips = false
     private var hasAnimatedHomeMenu = false
+    private var sosTimer: CountDownTimer? = null
+
     private val locationPermissionRequest =
-        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { result ->
+            val granted = result[Manifest.permission.ACCESS_FINE_LOCATION] == true ||
+                result[Manifest.permission.ACCESS_COARSE_LOCATION] == true
             if (granted) shareEmergencyLocation() else showPermissionDeniedExplanation()
         }
 
@@ -52,73 +61,122 @@ class BerandaFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         viewModel = ViewModelProvider(this)[BerandaViewModel::class.java]
-        val username = requireContext()
-            .getSharedPreferences(PREF_NAME, android.content.Context.MODE_PRIVATE)
-            .getString(getString(R.string.preference_username_key), null)
-            .orEmpty()
-            .ifBlank { getString(R.string.app_name) }
-        binding.tvHomeGreeting.text = getString(R.string.home_greeting, username)
+        binding.tvHomeGreeting.text = getString(
+            R.string.home_greeting,
+            SessionManager.getDisplayName(requireContext()),
+        )
         binding.chipEmergencyHotline.contentDescription = getString(
             R.string.emergency_hotline_description,
             getString(R.string.emergency_hotline_numbers),
         )
         binding.chipEmergencyHotline.setOnClickListener { showEmergencyNumberPicker() }
+
         kategoriAdapter = KategoriAdapter(::openDetail)
         binding.rvEmergencyCategories.layoutManager = LinearLayoutManager(requireContext())
         binding.rvEmergencyCategories.adapter = kategoriAdapter
+
         binding.homeScrollView.setOnScrollChangeListener(
             NestedScrollView.OnScrollChangeListener { _, _, scrollY, _, oldScrollY ->
                 if (scrollY > oldScrollY) binding.fabSos.shrink()
                 else if (scrollY < oldScrollY) binding.fabSos.extend()
             },
         )
+
         setupHomeMenu()
         setupFilters()
         viewModel.uiState.observe(viewLifecycleOwner, ::render)
         viewModel.setKategori(getKategoriData())
-        binding.fabSos.setOnClickListener { showSosConfirmation() }
+
+        binding.fabSos.setOnClickListener { v ->
+            v.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+            showSosCountdownSheet()
+        }
         binding.btnResetFilter.setOnClickListener { resetFilters() }
         binding.btnEmptyResetFilter.setOnClickListener { resetFilters() }
+
+        refreshReadinessDashboard()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        refreshHomeState()
+    }
+
+    override fun onHiddenChanged(hidden: Boolean) {
+        super.onHiddenChanged(hidden)
+        if (!hidden) refreshHomeState()
+    }
+
+    private fun refreshHomeState() {
+        if (_binding != null) {
+            binding.tvHomeGreeting.text = getString(
+                R.string.home_greeting,
+                SessionManager.getDisplayName(requireContext()),
+            )
+            refreshReadinessDashboard()
+        }
+    }
+
+    private fun refreshReadinessDashboard() {
+        val ctx = requireContext()
+        val summary = SessionManager.calculateReadiness(ctx)
+
+        binding.tvReadinessPercent.text = "${summary.scorePercent}%"
+        binding.tvReadinessBadge.text = summary.statusLabel
+        binding.progressReadiness.setProgressCompat(summary.scorePercent, true)
+        binding.tvReadinessAction.text = summary.nextActionText
+
+        val statusColor = when {
+            summary.scorePercent >= 80 -> R.color.hijau_aman
+            summary.scorePercent >= 45 -> R.color.oranye_siaga
+            else -> R.color.merah_darurat
+        }
+        val colorVal = ContextCompat.getColor(ctx, statusColor)
+        binding.tvReadinessBadge.backgroundTintList = ColorStateList.valueOf(colorVal)
+        binding.progressReadiness.setIndicatorColor(colorVal)
+
+        binding.tvMenuGoBagSub.text = "${summary.bagChecked}/${summary.bagTotal} item siap"
+        binding.tvMenuTipsSub.text = "${summary.tipsLearned}/${summary.tipsTotal} dipelajari"
+
+        binding.cardReadiness.setOnClickListener {
+            when (summary.nextAction) {
+                ReadinessAction.OPEN_TAS_SIAGA ->
+                    startActivity(Intent(ctx, TasSiagaActivity::class.java))
+                ReadinessAction.OPEN_PROFIL -> {
+                    val dest = if (summary.contactsCount == 0) R.id.navigation_contacts else R.id.navigation_profile
+                    (activity as? MainActivity)?.openNavigationTab(dest)
+                }
+                ReadinessAction.OPEN_TIPS ->
+                    startActivity(Intent(ctx, TipsSiagaActivity::class.java))
+                ReadinessAction.ALL_READY ->
+                    startActivity(Intent(ctx, TasSiagaActivity::class.java))
+            }
+        }
     }
 
     private fun setupHomeMenu() {
         val cards = listOf(
-            binding.menuCardCategories,
-            binding.menuCardContacts,
-            binding.menuCardEarthquake,
-            binding.menuCardInfo,
+            binding.menuCardPusatSiaga,
             binding.menuCardGoBag,
             binding.menuCardTips,
-            binding.menuCardPusatSiaga,
             binding.menuCardCatatanKejadian,
         )
         if (!hasAnimatedHomeMenu) {
             cards.forEachIndexed { index, card ->
                 card.alpha = 0f
-                card.translationY = resources.displayMetrics.density * 12f
+                card.translationY = resources.displayMetrics.density * 8f
                 card.animate()
                     .alpha(1f)
                     .translationY(0f)
-                    .setStartDelay(index * 60L)
-                    .setDuration(280L)
+                    .setStartDelay(index * 40L)
+                    .setDuration(220L)
                     .start()
             }
             hasAnimatedHomeMenu = true
         }
-        binding.menuCardCategories.setOnClickListener { scrollToCategories() }
-        binding.menuCardContacts.setOnClickListener {
-            (activity as? MainActivity)?.openNavigationTab(R.id.navigation_contacts)
-        }
-        binding.menuCardEarthquake.setOnClickListener {
-            startActivity(
-                Intent(
-                    requireContext(),
-                    com.sigapku.app.ui.gempa.GempaActivity::class.java,
-                ),
-            )
-        }
-        binding.menuCardInfo.setOnClickListener {
-            (activity as? MainActivity)?.openNavigationTab(R.id.navigation_info)
+
+        binding.menuCardPusatSiaga.setOnClickListener {
+            startActivity(Intent(requireContext(), PusatSiagaActivity::class.java))
         }
         binding.menuCardGoBag.setOnClickListener {
             startActivity(Intent(requireContext(), TasSiagaActivity::class.java))
@@ -126,32 +184,8 @@ class BerandaFragment : Fragment() {
         binding.menuCardTips.setOnClickListener {
             startActivity(Intent(requireContext(), TipsSiagaActivity::class.java))
         }
-        binding.menuCardPusatSiaga.setOnClickListener {
-            startActivity(Intent(requireContext(), PusatSiagaActivity::class.java))
-        }
         binding.menuCardCatatanKejadian.setOnClickListener {
-            startActivity(
-                Intent(
-                    requireContext(),
-                    com.sigapku.app.ui.catatan.CatatanKejadianActivity::class.java,
-                ),
-            )
-        }
-    }
-
-    private fun scrollToCategories() {
-        binding.rvEmergencyCategories.post {
-            if (_binding == null) return@post
-            val bounds = Rect()
-            binding.rvEmergencyCategories.getDrawingRect(bounds)
-            binding.homeScrollView.offsetDescendantRectToMyCoords(binding.rvEmergencyCategories, bounds)
-            binding.homeScrollView.smoothScrollTo(0, bounds.top)
-        }
-    }
-
-    private fun showComingSoon() {
-        _binding?.root?.let {
-            Snackbar.make(it, R.string.feature_coming_soon, Snackbar.LENGTH_SHORT).show()
+            startActivity(Intent(requireContext(), CatatanKejadianActivity::class.java))
         }
     }
 
@@ -159,12 +193,6 @@ class BerandaFragment : Fragment() {
         val dialog = BottomSheetDialog(requireContext())
         val pickerBinding = BottomSheetEmergencyNumbersBinding.inflate(layoutInflater)
         dialog.setContentView(pickerBinding.root)
-        pickerBinding.btnEmergency112.contentDescription =
-            getString(R.string.call_number_accessibility, getString(R.string.contact_general_number))
-        pickerBinding.btnEmergency113.contentDescription =
-            getString(R.string.call_number_accessibility, getString(R.string.contact_fire_number))
-        pickerBinding.btnEmergency118.contentDescription =
-            getString(R.string.call_number_accessibility, getString(R.string.contact_ambulance_number))
         pickerBinding.btnEmergency112.setOnClickListener {
             dialEmergencyNumber(getString(R.string.contact_general_number))
             dialog.dismiss()
@@ -182,21 +210,14 @@ class BerandaFragment : Fragment() {
 
     private fun dialEmergencyNumber(number: String) {
         val dialIntent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:$number"))
-        val canHandleDial = dialIntent.resolveActivity(requireContext().packageManager) != null
-        if (!canHandleDial) {
-            showPhoneUnavailable()
+        if (dialIntent.resolveActivity(requireContext().packageManager) == null) {
+            showSosMessage(R.string.emergency_phone_unavailable)
             return
         }
         try {
             startActivity(dialIntent)
         } catch (_: ActivityNotFoundException) {
-            showPhoneUnavailable()
-        }
-    }
-
-    private fun showPhoneUnavailable() {
-        _binding?.root?.let {
-            Snackbar.make(it, R.string.emergency_phone_unavailable, Snackbar.LENGTH_LONG).show()
+            showSosMessage(R.string.emergency_phone_unavailable)
         }
     }
 
@@ -205,7 +226,7 @@ class BerandaFragment : Fragment() {
     }
 
     private fun setupFilters() {
-        binding.chipGroupCategory.setOnCheckedStateChangeListener { group, checkedIds ->
+        binding.chipGroupCategory.setOnCheckedStateChangeListener { _, checkedIds ->
             if (updatingChips || checkedIds.isEmpty()) return@setOnCheckedStateChangeListener
             val filter = when (checkedIds.first()) {
                 R.id.chipCategoryFire -> FilterKategori.KEBAKARAN
@@ -216,20 +237,11 @@ class BerandaFragment : Fragment() {
             }
             viewModel.setFilterKategori(filter)
         }
-        binding.chipGroupDanger.setOnCheckedStateChangeListener { group, checkedIds ->
-            if (updatingChips) return@setOnCheckedStateChangeListener
-            viewModel.setFilterBahaya(
-                checkedIds.mapNotNull { id ->
-                    group.findViewById<Chip>(id)?.text?.toString()
-                }.toSet(),
-            )
-        }
     }
 
     private fun render(state: BerandaUiState) {
         if (_binding == null) return
         kategoriAdapter.submitList(state.kategori)
-        binding.tvCategoryCount.text = getString(R.string.category_result_count, state.kategori.size)
         binding.btnResetFilter.visibility = if (state.filterAktif) View.VISIBLE else View.GONE
         binding.rvEmergencyCategories.visibility = if (state.kategori.isEmpty()) View.GONE else View.VISIBLE
         binding.emptyState.visibility = if (state.kategori.isEmpty()) View.VISIBLE else View.GONE
@@ -245,15 +257,6 @@ class BerandaFragment : Fragment() {
         if (binding.chipGroupCategory.checkedChipId != categoryChipId) {
             binding.chipGroupCategory.check(categoryChipId)
         }
-        val dangerChips = listOf(
-            binding.chipDangerCritical,
-            binding.chipDangerVeryHigh,
-            binding.chipDangerHigh,
-        )
-        dangerChips.forEach { chip ->
-            val shouldBeChecked = chip.text.toString() in state.filterBahaya
-            if (chip.isChecked != shouldBeChecked) chip.isChecked = shouldBeChecked
-        }
         updatingChips = false
     }
 
@@ -263,36 +266,91 @@ class BerandaFragment : Fragment() {
     }
 
     private fun openDetail(kategori: Kategori) {
-        startActivity(Intent(requireContext(), DetailActivity::class.java).apply {
-            putExtra(MainActivity.EXTRA_KATEGORI, kategori)
-        })
+        startActivity(
+            Intent(requireContext(), DetailActivity::class.java).apply {
+                putExtra(MainActivity.EXTRA_KATEGORI, kategori)
+            },
+        )
     }
 
-    private fun showSosConfirmation() {
-        AlertDialog.Builder(requireContext())
-            .setTitle(R.string.sos_confirmation_title)
-            .setMessage(R.string.sos_confirmation_message)
-            .setPositiveButton(R.string.sos_confirm) { _, _ -> requestLocationPermission() }
-            .setNegativeButton(R.string.sos_cancel, null)
-            .show()
+    private fun showSosCountdownSheet() {
+        val ctx = requireContext()
+        val dialog = BottomSheetDialog(ctx)
+        val sheet = BottomSheetSosCountdownBinding.inflate(layoutInflater)
+        dialog.setContentView(sheet.root)
+
+        val contacts = SessionManager.getEmergencyContacts(ctx)
+        val medical = SessionManager.getMedicalProfile(ctx).toSosSummary()
+        val recipientText = if (contacts.isNotEmpty()) {
+            "Penerima SMS: ${contacts.joinToString(", ") { "${it.nama} (${it.nomor})" }}"
+        } else {
+            "Belum ada kontak keluarga — pesan SOS akan dibagikan lewat aplikasi pesan."
+        }
+        sheet.tvSosRecipientsPreview.text = if (medical.isNotBlank()) {
+            "$recipientText\nKartu Medis: $medical"
+        } else {
+            recipientText
+        }
+
+        sosTimer?.cancel()
+        sosTimer = object : CountDownTimer(3500L, 1000L) {
+            override fun onTick(millisUntilFinished: Long) {
+                val sec = ((millisUntilFinished + 500L) / 1000L).coerceAtLeast(1L)
+                sheet.tvSosCountdown.text = sec.toString()
+                sheet.tvSosStatusInfo.text = "Mengirim sinyal SOS & lokasi GPS dalam $sec detik..."
+            }
+
+            override fun onFinish() {
+                if (dialog.isShowing) dialog.dismiss()
+                requestLocationPermission()
+            }
+        }.start()
+
+        sheet.btnSosCancel.setOnClickListener {
+            sosTimer?.cancel()
+            dialog.dismiss()
+        }
+        sheet.btnSosSendNow.setOnClickListener {
+            sosTimer?.cancel()
+            dialog.dismiss()
+            requestLocationPermission()
+        }
+        dialog.setOnDismissListener { sosTimer?.cancel() }
+        dialog.show()
     }
 
     private fun requestLocationPermission() {
+        val fine = ContextCompat.checkSelfPermission(
+            requireContext(),
+            Manifest.permission.ACCESS_FINE_LOCATION,
+        ) == PackageManager.PERMISSION_GRANTED
+        val coarse = ContextCompat.checkSelfPermission(
+            requireContext(),
+            Manifest.permission.ACCESS_COARSE_LOCATION,
+        ) == PackageManager.PERMISSION_GRANTED
+
         when {
-            ContextCompat.checkSelfPermission(
-                requireContext(),
-                Manifest.permission.ACCESS_FINE_LOCATION,
-            ) == PackageManager.PERMISSION_GRANTED -> shareEmergencyLocation()
+            fine || coarse -> shareEmergencyLocation()
             shouldShowRequestPermissionRationale(Manifest.permission.ACCESS_FINE_LOCATION) ->
                 AlertDialog.Builder(requireContext())
                     .setTitle(R.string.sos_location_permission_title)
                     .setMessage(R.string.sos_location_permission_rationale)
                     .setPositiveButton(R.string.sos_continue) { _, _ ->
-                        locationPermissionRequest.launch(Manifest.permission.ACCESS_FINE_LOCATION)
+                        locationPermissionRequest.launch(
+                            arrayOf(
+                                Manifest.permission.ACCESS_FINE_LOCATION,
+                                Manifest.permission.ACCESS_COARSE_LOCATION,
+                            ),
+                        )
                     }
                     .setNegativeButton(R.string.sos_cancel, null)
                     .show()
-            else -> locationPermissionRequest.launch(Manifest.permission.ACCESS_FINE_LOCATION)
+            else -> locationPermissionRequest.launch(
+                arrayOf(
+                    Manifest.permission.ACCESS_FINE_LOCATION,
+                    Manifest.permission.ACCESS_COARSE_LOCATION,
+                ),
+            )
         }
     }
 
@@ -313,51 +371,72 @@ class BerandaFragment : Fragment() {
     }
 
     private fun shareEmergencyLocation() {
-        if (ContextCompat.checkSelfPermission(
-                requireContext(),
-                Manifest.permission.ACCESS_FINE_LOCATION,
-            ) != PackageManager.PERMISSION_GRANTED
-        ) {
+        val fine = ContextCompat.checkSelfPermission(
+            requireContext(),
+            Manifest.permission.ACCESS_FINE_LOCATION,
+        ) == PackageManager.PERMISSION_GRANTED
+        val coarse = ContextCompat.checkSelfPermission(
+            requireContext(),
+            Manifest.permission.ACCESS_COARSE_LOCATION,
+        ) == PackageManager.PERMISSION_GRANTED
+        if (!fine && !coarse) {
             showPermissionDeniedExplanation()
             return
         }
+
         val locationManager = requireContext().getSystemService(LocationManager::class.java)
-        if (!locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
-            showSosMessage(R.string.sos_gps_disabled)
+        val gpsOn = locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER) ||
+            locationManager.isProviderEnabled(LocationManager.NETWORK_PROVIDER)
+        if (!gpsOn) {
+            sendSosMessage(buildSosPayload(coordinates = null))
             return
         }
-        LocationServices.getFusedLocationProviderClient(requireActivity())
-            .lastLocation
-            .addOnSuccessListener { location ->
-                if (location == null) {
-                    showSosMessage(R.string.sos_location_unavailable)
-                    return@addOnSuccessListener
+
+        val client = LocationServices.getFusedLocationProviderClient(requireActivity())
+        val cts = CancellationTokenSource()
+        client.getCurrentLocation(Priority.PRIORITY_HIGH_ACCURACY, cts.token)
+            .addOnSuccessListener { currentLoc ->
+                if (_binding == null) return@addOnSuccessListener
+                if (currentLoc != null) {
+                    val coords = String.format(Locale.US, "%.6f,%.6f", currentLoc.latitude, currentLoc.longitude)
+                    sendSosMessage(buildSosPayload(coords))
+                } else {
+                    client.lastLocation.addOnSuccessListener { last ->
+                        if (_binding == null) return@addOnSuccessListener
+                        val coords = last?.let { String.format(Locale.US, "%.6f,%.6f", it.latitude, it.longitude) }
+                        sendSosMessage(buildSosPayload(coords))
+                    }
                 }
-                val coordinates = String.format(
-                    Locale.US,
-                    "%1$.6f,%2$.6f",
-                    location.latitude,
-                    location.longitude,
-                )
-                sendSosMessage(getString(R.string.sos_message, coordinates))
             }
-            .addOnFailureListener { error ->
-                showSosMessage(
-                    getString(
-                        R.string.sos_location_error,
-                        error.localizedMessage ?: getString(R.string.sos_location_error_unknown),
-                    ),
-                )
+            .addOnFailureListener {
+                if (_binding != null) {
+                    sendSosMessage(buildSosPayload(coordinates = null))
+                }
             }
     }
 
+    private fun buildSosPayload(coordinates: String?): String {
+        val ctx = requireContext()
+        val name = SessionManager.getDisplayName(ctx)
+        val medical = SessionManager.getMedicalProfile(ctx).toSosSummary()
+        return buildString {
+            append("DARURAT! Saya ($name) butuh bantuan segera.")
+            if (!coordinates.isNullOrBlank()) {
+                append("\nLokasi GPS: https://maps.google.com/?q=$coordinates")
+            } else {
+                append("\n(Koordinat GPS sedang tidak tersedia, mohon segera hubungi saya)")
+            }
+            if (medical.isNotBlank()) {
+                append("\nInfo Medis: $medical")
+            }
+        }
+    }
+
     private fun sendSosMessage(message: String) {
-        val contacts = requireContext()
-            .getSharedPreferences(PREF_NAME, android.content.Context.MODE_PRIVATE)
-            .getString(KEY_SOS_CONTACTS, null)
-            ?.split(CONTACT_SEPARATOR)
-            ?.filter(String::isNotBlank)
-            .orEmpty()
+        val contacts = SessionManager.getEmergencyContacts(requireContext())
+            .map { it.nomor }
+            .filter(String::isNotBlank)
+
         val intent = if (contacts.isEmpty()) {
             Intent(Intent.ACTION_SEND).apply {
                 type = "text/plain"
@@ -382,10 +461,6 @@ class BerandaFragment : Fragment() {
 
     private fun showSosMessage(messageResId: Int) {
         _binding?.root?.let { Snackbar.make(it, messageResId, Snackbar.LENGTH_LONG).show() }
-    }
-
-    private fun showSosMessage(message: String) {
-        _binding?.root?.let { Snackbar.make(it, message, Snackbar.LENGTH_LONG).show() }
     }
 
     private fun getKategoriData(): List<Kategori> = listOf(
@@ -436,13 +511,8 @@ class BerandaFragment : Fragment() {
     )
 
     override fun onDestroyView() {
+        sosTimer?.cancel()
         _binding = null
         super.onDestroyView()
-    }
-
-    companion object {
-        private const val PREF_NAME = "SigapKuPref"
-        private const val KEY_SOS_CONTACTS = "sos_contacts"
-        private const val CONTACT_SEPARATOR = "|"
     }
 }

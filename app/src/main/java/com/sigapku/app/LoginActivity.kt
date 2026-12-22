@@ -2,28 +2,41 @@ package com.sigapku.app
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Patterns
+import android.view.View
 import android.widget.Toast
+import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.edit
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.snackbar.Snackbar
+import com.sigapku.app.data.repository.AuthRepository
+import com.sigapku.app.data.repository.AuthResult
 import com.sigapku.app.databinding.ActivityLoginBinding
+import kotlinx.coroutines.launch
 
 class LoginActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityLoginBinding
-
-    companion object {
-        private const val PREF_NAME = "SigapKuPref"
-        private const val KEY_IS_LOGIN = "isLogin"
-    }
+    private lateinit var authRepository: AuthRepository
+    private var isRegisterMode = false
+    private var isBusy = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(getColor(R.color.merah_darurat)),
+            navigationBarStyle = SystemBarStyle.light(
+                getColor(R.color.surface_page),
+                getColor(R.color.surface_page),
+            ),
+        )
         binding = ActivityLoginBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        authRepository = AuthRepository(this)
 
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { _, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
@@ -31,54 +44,143 @@ class LoginActivity : AppCompatActivity() {
             insets
         }
 
+        binding.toggleAuthMode.addOnButtonCheckedListener { _, checkedId, isChecked ->
+            if (!isChecked) return@addOnButtonCheckedListener
+            isRegisterMode = checkedId == R.id.btnModeRegister
+            updateModeUi()
+        }
+
         binding.btnLogin.setOnClickListener {
-            validateAndLogin()
+            if (!isBusy) submitAuth()
+        }
+
+        binding.btnDemoMode.setOnClickListener {
+            if (isBusy) return@setOnClickListener
+            setLoading(true)
+            lifecycleScope.launch {
+                SessionManager.clearUserLocalPrefs(this@LoginActivity)
+                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                    runCatching {
+                        com.sigapku.app.data.AppDatabase.getInstance(this@LoginActivity)
+                            .tasSiagaDao()
+                            .clearAll()
+                    }
+                }
+                SessionManager.saveDemoSession(this@LoginActivity, "Pengguna Demo")
+                if (isFinishing || isDestroyed) return@launch
+                setLoading(false)
+                Toast.makeText(this@LoginActivity, "Masuk dalam Mode Demo SigapKu", Toast.LENGTH_SHORT).show()
+                navigateToMain()
+            }
+        }
+
+        updateModeUi()
+    }
+
+    private fun updateModeUi() {
+        binding.tilFullName.error = null
+        binding.tilUsername.error = null
+        binding.tilPassword.error = null
+
+        if (isRegisterMode) {
+            binding.tilFullName.visibility = View.VISIBLE
+            binding.tvCardTitle.text = "Buat Akun SigapKu"
+            binding.tvCardSubtitle.text = "Simpan Tas Siaga, Kartu Medis, & kontak keluarga aman di Supabase."
+            binding.tilUsername.hint = "Alamat Email"
+            binding.btnLogin.text = "Daftar & Mulai"
+        } else {
+            binding.tilFullName.visibility = View.GONE
+            binding.tvCardTitle.text = "Selamat Datang Kembali"
+            binding.tvCardSubtitle.text = "Masuk dengan akun Supabase Anda atau gunakan Mode Demo di bawah."
+            binding.tilUsername.hint = "Email (atau admin)"
+            binding.btnLogin.text = "Masuk"
         }
     }
 
-    private fun validateAndLogin() {
-        val username = binding.etUsername.text?.toString()?.trim().orEmpty()
+    private fun submitAuth() {
+        val fullName = binding.etFullName.text?.toString()?.trim().orEmpty()
+        val email = binding.etUsername.text?.toString()?.trim().orEmpty()
         val password = binding.etPassword.text?.toString()?.trim().orEmpty()
 
-        var isValid = true
+        var valid = true
+        if (isRegisterMode && fullName.length < 2) {
+            binding.tilFullName.error = "Masukkan nama lengkap Anda"
+            valid = false
+        } else {
+            binding.tilFullName.error = null
+        }
 
-        if (username.isEmpty()) {
-            binding.tilUsername.error = getString(R.string.error_empty_username)
-            isValid = false
+        val isLegacyAdmin = !isRegisterMode && email.equals("admin", ignoreCase = true)
+        if (email.isEmpty()) {
+            binding.tilUsername.error = "Email tidak boleh kosong"
+            valid = false
+        } else if (!isLegacyAdmin && !Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+            binding.tilUsername.error = "Masukkan alamat email yang valid"
+            valid = false
         } else {
             binding.tilUsername.error = null
         }
 
-        if (password.isEmpty()) {
-            binding.tilPassword.error = getString(R.string.error_empty_password)
-            isValid = false
+        if (password.length < 6) {
+            binding.tilPassword.error = "Password minimal 6 karakter"
+            valid = false
         } else {
             binding.tilPassword.error = null
         }
 
-        if (isValid) {
-            if ((username == "admin") && (password == "123456")) {
-                val pref = getSharedPreferences(PREF_NAME, MODE_PRIVATE)
-                pref.edit {
-                    putBoolean(KEY_IS_LOGIN, true)
-                    putString(getString(R.string.preference_username_key), username)
-                }
+        if (!valid) return
 
-                Toast.makeText(
-                    this,
-                    getString(R.string.login_success, username),
-                    Toast.LENGTH_SHORT,
-                ).show()
-                val intent = Intent(this, MainActivity::class.java)
-                startActivity(intent)
-                finish()
+        setLoading(true)
+        lifecycleScope.launch {
+            val result = if (isRegisterMode) {
+                authRepository.signUp(fullName, email, password)
             } else {
-                Toast.makeText(
-                    this,
-                    "Username atau password salah! (Gunakan admin / 123456)",
-                    Toast.LENGTH_LONG,
-                ).show()
+                authRepository.signIn(email, password)
+            }
+            if (isFinishing || isDestroyed) return@launch
+            setLoading(false)
+            when (result) {
+                is AuthResult.Success -> {
+                    Toast.makeText(
+                        this@LoginActivity,
+                        getString(R.string.login_success, result.displayName),
+                        Toast.LENGTH_SHORT,
+                    ).show()
+                    navigateToMain()
+                }
+                is AuthResult.EmailConfirmationNeeded -> {
+                    MaterialAlertDialogBuilder(this@LoginActivity)
+                        .setTitle("Pendaftaran Berhasil!")
+                        .setMessage(
+                            "Kami telah mengirim tautan konfirmasi ke ${result.email}. " +
+                                "Silakan cek email Anda lalu masuk kembali (atau gunakan Mode Demo untuk mencoba sekarang).",
+                        )
+                        .setPositiveButton("Mengerti") { _, _ ->
+                            binding.toggleAuthMode.check(R.id.btnModeLogin)
+                        }
+                        .show()
+                }
+                is AuthResult.Failure -> {
+                    Snackbar.make(binding.root, result.message, Snackbar.LENGTH_LONG).show()
+                }
             }
         }
+    }
+
+    private fun setLoading(loading: Boolean) {
+        isBusy = loading
+        binding.progressAuth.visibility = if (loading) View.VISIBLE else View.GONE
+        binding.btnLogin.isEnabled = !loading
+        binding.btnDemoMode.isEnabled = !loading
+        binding.btnLogin.text = when {
+            loading -> "Memproses..."
+            isRegisterMode -> "Daftar & Mulai"
+            else -> "Masuk"
+        }
+    }
+
+    private fun navigateToMain() {
+        startActivity(Intent(this, MainActivity::class.java))
+        finish()
     }
 }

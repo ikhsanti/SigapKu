@@ -6,10 +6,12 @@ import android.os.Build
 import android.os.Bundle
 import android.view.MenuItem
 import android.widget.TextView
+import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updateLayoutParams
 import com.sigapku.app.databinding.ActivityDetailBinding
 
 class DetailActivity : AppCompatActivity() {
@@ -18,17 +20,36 @@ class DetailActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(getColor(R.color.merah_darurat)),
+            navigationBarStyle = SystemBarStyle.light(
+                getColor(R.color.surface_page),
+                getColor(R.color.surface_page),
+            ),
+        )
         binding = ActivityDetailBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        val baseHeight = binding.toolbarDetail.layoutParams.height
+        val baseTop = binding.toolbarDetail.paddingTop
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { _, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            binding.root.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            binding.root.setPadding(systemBars.left, 0, systemBars.right, systemBars.bottom)
+            binding.toolbarDetail.updateLayoutParams { height = baseHeight + systemBars.top }
+            binding.toolbarDetail.setPaddingRelative(
+                binding.toolbarDetail.paddingStart,
+                baseTop + systemBars.top,
+                binding.toolbarDetail.paddingEnd,
+                binding.toolbarDetail.paddingBottom,
+            )
             insets
         }
+        ViewCompat.requestApplyInsets(binding.root)
+
         setSupportActionBar(binding.toolbarDetail)
         supportActionBar?.title = getString(R.string.detail_title)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        binding.toolbarDetail.setNavigationOnClickListener { finish() }
         displayData(getSelectedKategori())
     }
 

@@ -4,6 +4,8 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
+import androidx.activity.SystemBarStyle
+import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
@@ -22,6 +24,8 @@ class CatatanKejadianActivity : AppCompatActivity() {
     private lateinit var binding: ActivityCatatanKejadianBinding
     private val viewModel: CatatanViewModel by viewModels()
     private var offlineSnackbarShown = false
+    private var fullList: List<CatatanKejadian> = emptyList()
+    private var selectedCategoryFilter: String = "Semua"
 
     private val formLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult(),
@@ -34,15 +38,24 @@ class CatatanKejadianActivity : AppCompatActivity() {
     private val catatanAdapter = CatatanAdapter(
         onDelete = ::hapusCatatan,
         onEdit = ::editCatatan,
+        onClickDetail = ::tampilkanDetailCatatan,
     )
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(getColor(R.color.merah_darurat)),
+            navigationBarStyle = SystemBarStyle.light(
+                getColor(R.color.surface_page),
+                getColor(R.color.surface_page),
+            ),
+        )
         binding = ActivityCatatanKejadianBinding.inflate(layoutInflater)
         setContentView(binding.root)
         offlineSnackbarShown = savedInstanceState?.getBoolean(KEY_OFFLINE_SNACKBAR_SHOWN) == true
 
         binding.toolbar.navigationContentDescription = getString(R.string.catatan_back_accessibility)
+        binding.root.applyNavigationAndImeBottomInset()
         binding.toolbar.applyCatatanStatusBarInset()
         binding.toolbar.setNavigationOnClickListener { finish() }
         binding.rvCatatan.layoutManager = LinearLayoutManager(this)
@@ -59,6 +72,12 @@ class CatatanKejadianActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
             formLauncher.launch(Intent(this, CatatanFormActivity::class.java))
+        }
+        binding.chipGroupFilterCatatan.setOnCheckedStateChangeListener { group, checkedIds ->
+            if (checkedIds.isEmpty()) return@setOnCheckedStateChangeListener
+            selectedCategoryFilter = group.findViewById<com.google.android.material.chip.Chip>(checkedIds.first())
+                ?.text?.toString() ?: "Semua"
+            terapkanFilterKategori()
         }
 
         observeViewModel()
@@ -94,12 +113,11 @@ class CatatanKejadianActivity : AppCompatActivity() {
         when (state) {
             CatatanUiState.Loading -> tampilkanLoading()
             is CatatanUiState.Success -> {
-                catatanAdapter.submitList(state.list)
+                fullList = state.list
+                terapkanFilterKategori()
                 binding.swipeRefresh.isRefreshing = false
                 binding.progressLoading.visibility = View.GONE
                 binding.layoutError.visibility = View.GONE
-                binding.layoutEmpty.visibility = View.GONE
-                binding.swipeRefresh.visibility = View.VISIBLE
                 if (state.isOffline) {
                     if (!offlineSnackbarShown) {
                         offlineSnackbarShown = true
@@ -115,6 +133,7 @@ class CatatanKejadianActivity : AppCompatActivity() {
             }
             CatatanUiState.Empty -> {
                 offlineSnackbarShown = false
+                fullList = emptyList()
                 catatanAdapter.submitList(emptyList())
                 binding.swipeRefresh.isRefreshing = false
                 binding.progressLoading.visibility = View.GONE
@@ -152,6 +171,48 @@ class CatatanKejadianActivity : AppCompatActivity() {
             return
         }
         viewModel.hapusCatatan(catatan.id)
+    }
+
+    private fun terapkanFilterKategori() {
+        val filtered = if (selectedCategoryFilter == "Semua") {
+            fullList
+        } else {
+            fullList.filter { it.kategori.equals(selectedCategoryFilter, ignoreCase = true) }
+        }
+        catatanAdapter.submitList(filtered)
+        binding.layoutEmpty.visibility = if (filtered.isEmpty()) View.VISIBLE else View.GONE
+        binding.swipeRefresh.visibility = if (filtered.isEmpty()) View.GONE else View.VISIBLE
+    }
+
+    private fun tampilkanDetailCatatan(catatan: CatatanKejadian) {
+        val dialog = com.google.android.material.bottomsheet.BottomSheetDialog(this)
+        val sheet = com.sigapku.app.databinding.BottomSheetCatatanDetailBinding.inflate(layoutInflater)
+        dialog.setContentView(sheet.root)
+
+        val lokasi = catatan.lokasi.orEmpty().ifBlank { "Tidak disebutkan" }
+        sheet.tvCatatanDetailKategori.text = catatan.kategori.orEmpty().ifBlank { "Lainnya" }
+        sheet.tvCatatanDetailBahaya.text = catatan.tingkatBahaya.orEmpty().ifBlank { "Sedang" }
+        sheet.tvCatatanDetailJudul.text = catatan.judul
+        sheet.tvCatatanDetailLokasi.text = "Lokasi: $lokasi"
+        sheet.tvCatatanDetailDeskripsi.text = catatan.deskripsi.orEmpty()
+
+        sheet.btnCatatanDetailMap.setOnClickListener {
+            val uri = android.net.Uri.parse("geo:0,0?q=${android.net.Uri.encode(lokasi)}")
+            runCatching { startActivity(Intent(Intent.ACTION_VIEW, uri)) }
+        }
+        sheet.btnCatatanDetailEdit.setOnClickListener {
+            dialog.dismiss()
+            editCatatan(catatan)
+        }
+        sheet.btnCatatanDetailShare.setOnClickListener {
+            val text = "[CATATAN KEJADIAN SIGAPKU]\n${catatan.judul}\nKategori: ${catatan.kategori.orEmpty()} (${catatan.tingkatBahaya.orEmpty()})\nLokasi: $lokasi\n\n${catatan.deskripsi.orEmpty()}"
+            val share = Intent(Intent.ACTION_SEND).apply {
+                type = "text/plain"
+                putExtra(Intent.EXTRA_TEXT, text)
+            }
+            startActivity(Intent.createChooser(share, "Bagikan Catatan Kejadian"))
+        }
+        dialog.show()
     }
 
     private fun editCatatan(catatan: CatatanKejadian) {

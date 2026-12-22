@@ -1,0 +1,14 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="42dp"
+    android:viewportWidth="360"
+    android:viewportHeight="48">
+    <!-- Soft peach/orange secondary wave -->
+    <path
+        android:fillColor="#4DFF6F00"
+        android:pathData="M0,0 L360,0 L360,22 C295,46 215,10 140,34 C75,52 30,26 0,34 Z" />
+    <!-- Primary brand red wave seamless with header above -->
+    <path
+        android:fillColor="@color/merah_darurat"
+        android:pathData="M0,0 L360,0 L360,14 C290,38 220,2 145,26 C80,44 35,16 0,24 Z" />
+</vector>

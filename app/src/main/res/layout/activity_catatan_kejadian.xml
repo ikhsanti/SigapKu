@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/abu_terang"
+    android:background="@color/surface_page"
     android:orientation="vertical">
 
     <com.google.android.material.appbar.MaterialToolbar
@@ -13,9 +13,67 @@
         android:layout_height="?attr/actionBarSize"
         android:background="@color/merah_darurat"
         app:navigationIcon="@drawable/ic_arrow_back"
+        app:navigationIconTint="@color/putih"
         app:title="@string/catatan_title"
         app:titleTextAppearance="@style/TextAppearance.SigapKu.ToolbarTitle"
         app:titleTextColor="@color/putih" />
+
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clipToPadding="false"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="8dp"
+        android:scrollbars="none">
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chipGroupFilterCatatan"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:chipSpacingHorizontal="6dp"
+            app:selectionRequired="true"
+            app:singleLine="true"
+            app:singleSelection="true">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipCatatanAll"
+                style="@style/Widget.SigapKu.Chip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="Semua" />
+
+            <com.google.android.material.chip.Chip
+                style="@style/Widget.SigapKu.Chip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/catatan_category_fire" />
+
+            <com.google.android.material.chip.Chip
+                style="@style/Widget.SigapKu.Chip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/catatan_category_medical" />
+
+            <com.google.android.material.chip.Chip
+                style="@style/Widget.SigapKu.Chip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/catatan_category_accident" />
+
+            <com.google.android.material.chip.Chip
+                style="@style/Widget.SigapKu.Chip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/catatan_category_disaster" />
+
+            <com.google.android.material.chip.Chip
+                style="@style/Widget.SigapKu.Chip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/catatan_category_other" />
+        </com.google.android.material.chip.ChipGroup>
+    </HorizontalScrollView>
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
@@ -114,16 +172,20 @@
                 android:textColor="@color/putih" />
         </LinearLayout>
 
-        <com.google.android.material.floatingactionbutton.FloatingActionButton
+        <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
             android:id="@+id/fabTambah"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_margin="20dp"
+            android:layout_margin="16dp"
             android:contentDescription="@string/catatan_add_accessibility"
-            android:src="@android:drawable/ic_input_add"
+            android:fontFamily="@font/poppins"
+            android:text="Tambah Catatan"
+            android:textColor="@color/putih"
+            android:textStyle="bold"
             app:backgroundTint="@color/merah_darurat"
+            app:icon="@drawable/ic_add"
+            app:iconTint="@color/putih"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:tint="@color/putih" />
+            app:layout_constraintEnd_toEndOf="parent" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 </LinearLayout>

@@ -3,13 +3,15 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="10dp"
+    android:layout_marginBottom="8dp"
     android:clickable="true"
     android:focusable="true"
     android:foreground="?attr/selectableItemBackground"
     app:cardBackgroundColor="@color/putih"
-    app:cardCornerRadius="14dp"
-    app:cardElevation="3dp">
+    app:cardCornerRadius="16dp"
+    app:cardElevation="1dp"
+    app:strokeColor="@color/card_subtle_stroke"
+    app:strokeWidth="1dp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
@@ -18,24 +20,25 @@
 
         <ImageView
             android:id="@+id/imgPeringatan"
-            android:layout_width="32dp"
-            android:layout_height="32dp"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
             android:contentDescription="@string/peringatan_icon_description"
             android:src="@drawable/ic_tab_peringatan"
-            app:tint="@color/merah_darurat"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/merah_darurat" />
 
         <TextView
             android:id="@+id/tvJudulPeringatan"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="10dp"
+            android:layout_marginEnd="8dp"
             android:ellipsize="end"
             android:fontFamily="@font/poppins"
             android:maxLines="2"
-            android:textColor="@color/hitam_pekat"
-            android:textSize="16sp"
+            android:textColor="@color/text_slate_primary"
+            android:textSize="14sp"
             android:textStyle="bold"
             app:layout_constraintEnd_toStartOf="@id/tvTingkatPeringatan"
             app:layout_constraintStart_toEndOf="@id/imgPeringatan"
@@ -46,10 +49,10 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="@font/inter"
-            android:paddingHorizontal="10dp"
-            android:paddingVertical="5dp"
-            android:textColor="@color/hitam_pekat"
-            android:textSize="11sp"
+            android:paddingHorizontal="9dp"
+            android:paddingVertical="3dp"
+            android:textColor="@color/text_slate_primary"
+            android:textSize="10sp"
             android:textStyle="bold"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
@@ -58,24 +61,24 @@
             android:id="@+id/tvDeskripsiPeringatan"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="8dp"
             android:ellipsize="end"
             android:fontFamily="@font/inter"
             android:maxLines="2"
-            android:textColor="@color/text_secondary"
-            android:textSize="14sp"
+            android:textColor="@color/text_slate_secondary"
+            android:textSize="13sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/imgPeringatan" />
+            app:layout_constraintTop_toBottomOf="@id/tvJudulPeringatan" />
 
         <TextView
             android:id="@+id/tvWaktuPeringatan"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="8dp"
             android:fontFamily="@font/inter"
-            android:textColor="@color/text_secondary"
-            android:textSize="12sp"
+            android:textColor="@color/text_slate_muted"
+            android:textSize="11sp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tvDeskripsiPeringatan" />

@@ -4,38 +4,38 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_main_shell"
+    android:background="@color/surface_page"
     android:orientation="vertical">
 
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/merah_darurat"
+        android:elevation="0dp"
+        app:contentInsetStart="20dp"
+        app:navigationIconTint="@color/putih"
+        app:title="@string/nav_home"
+        app:titleTextAppearance="@style/TextAppearance.SigapKu.ToolbarTitle"
+        app:titleTextColor="@color/putih" />
+
     <FrameLayout
+        android:id="@+id/fragmentContainer"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1">
+        android:layout_weight="1" />
 
-        <FrameLayout
-            android:id="@+id/fragmentContainer"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent" />
-
-        <com.google.android.material.appbar.MaterialToolbar
-            android:id="@+id/toolbar"
-            android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize"
-            android:layout_gravity="top"
-            android:background="@color/header_transparent"
-            android:elevation="0dp"
-            app:contentInsetStart="20dp"
-            app:contentInsetStartWithNavigation="20dp"
-            app:navigationIconTint="@color/putih"
-            app:title="@string/nav_home"
-            app:titleTextColor="@color/putih" />
-    </FrameLayout>
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/card_subtle_stroke" />
 
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottomNavigation"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/putih"
+        app:itemActiveIndicatorStyle="@style/Widget.SigapKu.BottomNav.Indicator"
         app:itemIconTint="@color/bottom_navigation_tint"
         app:itemTextColor="@color/bottom_navigation_tint"
         app:labelVisibilityMode="labeled"

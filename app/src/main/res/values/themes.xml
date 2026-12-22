@@ -32,14 +32,21 @@
         <item name="android:fontFamily">@font/poppins</item>
     </style>
 
+    <style name="Widget.SigapKu.BottomNav.Indicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/brand_tint_soft</item>
+    </style>
+
     <style name="Widget.SigapKu.Chip" parent="Widget.Material3.Chip.Filter">
         <item name="android:checkable">true</item>
         <item name="android:fontFamily">@font/inter</item>
         <item name="android:textFontWeight">500</item>
+        <item name="android:textSize">12sp</item>
         <item name="android:textColor">@color/chip_text</item>
-        <item name="android:minHeight">48dp</item>
-        <item name="chipMinHeight">48dp</item>
-        <item name="chipCornerRadius">24dp</item>
+        <item name="android:minHeight">36dp</item>
+        <item name="chipMinHeight">36dp</item>
+        <item name="chipStartPadding">10dp</item>
+        <item name="chipEndPadding">10dp</item>
+        <item name="chipCornerRadius">18dp</item>
         <item name="chipBackgroundColor">@color/chip_background</item>
         <item name="chipStrokeColor">@color/chip_stroke</item>
         <item name="chipStrokeWidth">1dp</item>

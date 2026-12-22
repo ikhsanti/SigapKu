@@ -1,5 +1,6 @@
 package com.sigapku.app
 
+import android.app.DatePickerDialog
 import android.os.Bundle
 import android.view.View
 import androidx.activity.SystemBarStyle
@@ -8,23 +9,35 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updateLayoutParams
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.google.android.material.bottomsheet.BottomSheetDialog
+import com.google.android.material.chip.Chip
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.snackbar.Snackbar
+import com.sigapku.app.data.repository.TasSiagaRepository
+import com.sigapku.app.data.repository.TasSiagaSyncState
 import com.sigapku.app.databinding.ActivityTasSiagaBinding
+import com.sigapku.app.databinding.BottomSheetAddTasItemBinding
+import kotlinx.coroutines.launch
+import java.util.Calendar
+import java.util.Locale
 
 class TasSiagaActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityTasSiagaBinding
+    private lateinit var repository: TasSiagaRepository
     private lateinit var adapter: TasSiagaAdapter
-    private val checkedIds = mutableSetOf<String>()
+    private var allItems: List<TasSiagaItem> = emptyList()
+    private var activeFilter: String = "Semua"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.dark(getColor(R.color.merah_darurat)),
             navigationBarStyle = SystemBarStyle.light(
-                getColor(R.color.abu_terang),
-                getColor(R.color.abu_terang),
+                getColor(R.color.surface_page),
+                getColor(R.color.surface_page),
             ),
         )
         binding = ActivityTasSiagaBinding.inflate(layoutInflater)
@@ -36,15 +49,35 @@ class TasSiagaActivity : AppCompatActivity() {
         supportActionBar?.setDisplayShowHomeEnabled(true)
         binding.toolbar.setNavigationOnClickListener { finish() }
 
-        checkedIds.clear()
-        checkedIds.addAll(SessionManager.getTasSiagaChecked(this))
-
-        adapter = TasSiagaAdapter(::toggleItem)
+        repository = TasSiagaRepository(this)
+        adapter = TasSiagaAdapter(
+            onToggle = ::toggleItem,
+            onSetExpiry = ::pickExpiryForItem,
+            onDeleteCustom = ::confirmDeleteCustomItem,
+        )
         binding.rvTasSiaga.layoutManager = LinearLayoutManager(this)
         binding.rvTasSiaga.adapter = adapter
 
         binding.btnResetChecklist.setOnClickListener { confirmResetChecklist() }
-        renderChecklist()
+        binding.fabAddTasItem.setOnClickListener { showAddItemSheet() }
+        binding.chipGroupTasFilter.setOnCheckedStateChangeListener { group, checkedIds ->
+            if (checkedIds.isEmpty()) return@setOnCheckedStateChangeListener
+            activeFilter = group.findViewById<Chip>(checkedIds.first())?.text?.toString() ?: "Semua"
+            applyFilter()
+        }
+
+        // Tampilkan lokal seketika (UX instan), lalu sinkron cloud di background
+        lifecycleScope.launch {
+            val local = repository.loadLocal()
+            if (isFinishing || isDestroyed) return@launch
+            allItems = local
+            renderSummary(syncedCloud = false, isAuth = SessionManager.isAuthenticatedWithSupabase(this@TasSiagaActivity))
+            applyFilter()
+
+            val synced = repository.syncWithCloud()
+            if (isFinishing || isDestroyed) return@launch
+            applySyncState(synced)
+        }
     }
 
     private fun applyInsets() {
@@ -76,13 +109,116 @@ class TasSiagaActivity : AppCompatActivity() {
     }
 
     private fun toggleItem(item: TasSiagaItem) {
-        if (item.id in checkedIds) {
-            checkedIds.remove(item.id)
-        } else {
-            checkedIds.add(item.id)
+        // Optimistic update agar respons 0ms di jari pengguna
+        allItems = allItems.map { if (it.id == item.id) it.copy(dicentang = !it.dicentang) else it }
+        renderSummary(
+            syncedCloud = SessionManager.isAuthenticatedWithSupabase(this),
+            isAuth = SessionManager.isAuthenticatedWithSupabase(this),
+        )
+        applyFilter()
+
+        lifecycleScope.launch {
+            val state = repository.toggleItem(item.id)
+            if (!isFinishing && !isDestroyed) applySyncState(state)
         }
-        SessionManager.setTasSiagaChecked(this, checkedIds)
-        renderChecklist()
+    }
+
+    private fun pickExpiryForItem(item: TasSiagaItem) {
+        val cal = Calendar.getInstance()
+        DatePickerDialog(
+            this,
+            { _, year, month, dayOfMonth ->
+                val iso = String.format(Locale.US, "%04d-%02d-%02d", year, month + 1, dayOfMonth)
+                lifecycleScope.launch {
+                    val state = repository.updateExpiry(item.id, iso)
+                    if (!isFinishing && !isDestroyed) {
+                        applySyncState(state)
+                        Snackbar.make(binding.root, "Tanggal kedaluwarsa diperbarui", Snackbar.LENGTH_SHORT).show()
+                    }
+                }
+            },
+            cal.get(Calendar.YEAR),
+            cal.get(Calendar.MONTH),
+            cal.get(Calendar.DAY_OF_MONTH),
+        ).apply {
+            setTitle("Tanggal Kedaluwarsa ${item.nama}")
+            if (!item.tanggalKedaluwarsa.isNullOrBlank()) {
+                setButton(DatePickerDialog.BUTTON_NEUTRAL, "Hapus Tanggal") { _, _ ->
+                    lifecycleScope.launch {
+                        val state = repository.updateExpiry(item.id, null)
+                        if (!isFinishing && !isDestroyed) applySyncState(state)
+                    }
+                }
+            }
+        }.show()
+    }
+
+    private fun confirmDeleteCustomItem(item: TasSiagaItem) {
+        MaterialAlertDialogBuilder(this)
+            .setTitle("Hapus Perlengkapan?")
+            .setMessage("Hapus \"${item.nama}\" dari daftar Tas Siaga Anda?")
+            .setPositiveButton("Hapus") { _, _ ->
+                lifecycleScope.launch {
+                    val state = repository.deleteCustomItem(item.id)
+                    if (!isFinishing && !isDestroyed) {
+                        applySyncState(state)
+                        Snackbar.make(binding.root, "${item.nama} dihapus", Snackbar.LENGTH_SHORT).show()
+                    }
+                }
+            }
+            .setNegativeButton("Batal", null)
+            .show()
+    }
+
+    private fun showAddItemSheet() {
+        val dialog = BottomSheetDialog(this)
+        val sheet = BottomSheetAddTasItemBinding.inflate(layoutInflater)
+        dialog.setContentView(sheet.root)
+
+        var selectedIso: String? = null
+        sheet.btnPickExpiry.setOnClickListener {
+            val cal = Calendar.getInstance()
+            DatePickerDialog(
+                this,
+                { _, year, month, dayOfMonth ->
+                    selectedIso = String.format(Locale.US, "%04d-%02d-%02d", year, month + 1, dayOfMonth)
+                    sheet.tvSelectedExpiry.text = "Tanggal kedaluwarsa: $selectedIso"
+                },
+                cal.get(Calendar.YEAR),
+                cal.get(Calendar.MONTH),
+                cal.get(Calendar.DAY_OF_MONTH),
+            ).show()
+        }
+
+        sheet.btnSaveTasItem.setOnClickListener {
+            val name = sheet.etItemName.text?.toString()?.trim().orEmpty()
+            val desc = sheet.etItemDesc.text?.toString()?.trim().orEmpty()
+            val cat = sheet.chipGroupCategory
+                .findViewById<Chip>(sheet.chipGroupCategory.checkedChipId)
+                ?.text?.toString() ?: getString(R.string.tas_siaga_cat_other)
+
+            if (name.isBlank()) {
+                sheet.tilItemName.error = "Nama perlengkapan wajib diisi"
+                return@setOnClickListener
+            }
+            sheet.tilItemName.error = null
+            dialog.dismiss()
+
+            lifecycleScope.launch {
+                val state = repository.addCustomItem(name, desc, cat, selectedIso)
+                if (!isFinishing && !isDestroyed) {
+                    applySyncState(state)
+                    val msg = if (state.syncedWithCloud) {
+                        "$name ditambahkan & tersinkron ke Supabase"
+                    } else {
+                        "$name ditambahkan ke Tas Siaga"
+                    }
+                    Snackbar.make(binding.root, msg, Snackbar.LENGTH_SHORT).show()
+                }
+            }
+        }
+
+        dialog.show()
     }
 
     private fun confirmResetChecklist() {
@@ -90,50 +226,59 @@ class TasSiagaActivity : AppCompatActivity() {
             .setTitle(R.string.tas_siaga_reset_dialog_title)
             .setMessage(R.string.tas_siaga_reset_dialog_message)
             .setPositiveButton(R.string.tas_siaga_reset_yes) { _, _ ->
-                checkedIds.clear()
-                SessionManager.setTasSiagaChecked(this, checkedIds)
-                renderChecklist()
+                lifecycleScope.launch {
+                    val state = repository.resetAllChecks()
+                    if (!isFinishing && !isDestroyed) applySyncState(state)
+                }
             }
             .setNegativeButton(R.string.tas_siaga_reset_cancel, null)
             .show()
     }
 
-    private fun renderChecklist() {
-        val items = createDefaultItems().map { item ->
-            item.copy(dicentang = item.id in checkedIds)
-        }
-        val checkedCount = items.count { it.dicentang }
-        adapter.submitList(items)
-        binding.progressTasSiaga.max = items.size
-        binding.progressTasSiaga.progress = checkedCount
-        binding.tvProgress.text = getString(R.string.tas_siaga_progress, checkedCount, items.size)
-        binding.tvCompleteMessage.visibility =
-            if (items.isNotEmpty() && checkedCount == items.size) View.VISIBLE else View.GONE
+    private fun applySyncState(state: TasSiagaSyncState) {
+        allItems = state.items
+        renderSummary(state.syncedWithCloud, state.isSupabaseUser)
+        applyFilter()
     }
 
-    private fun createDefaultItems(): List<TasSiagaItem> {
-        val docCat = getString(R.string.tas_siaga_cat_documents)
-        val foodCat = getString(R.string.tas_siaga_cat_food_water)
-        val medCat = getString(R.string.tas_siaga_cat_first_aid)
-        val commCat = getString(R.string.tas_siaga_cat_lighting_comm)
-        val otherCat = getString(R.string.tas_siaga_cat_other)
-
-        return listOf(
-            TasSiagaItem("dokumen_penting", getString(R.string.tas_siaga_item_dokumen_name), getString(R.string.tas_siaga_item_dokumen_desc), docCat),
-            TasSiagaItem("uang_tunai", getString(R.string.tas_siaga_item_uang_tunai_name), getString(R.string.tas_siaga_item_uang_tunai_desc), docCat),
-            TasSiagaItem("air_minum", getString(R.string.tas_siaga_item_air_minum_name), getString(R.string.tas_siaga_item_air_minum_desc), foodCat),
-            TasSiagaItem("makanan_instan", getString(R.string.tas_siaga_item_makanan_name), getString(R.string.tas_siaga_item_makanan_desc), foodCat),
-            TasSiagaItem("kotak_p3k", getString(R.string.tas_siaga_item_p3k_name), getString(R.string.tas_siaga_item_p3k_desc), medCat),
-            TasSiagaItem("obat_pribadi", getString(R.string.tas_siaga_item_obat_name), getString(R.string.tas_siaga_item_obat_desc), medCat),
-            TasSiagaItem("masker", getString(R.string.tas_siaga_item_masker_name), getString(R.string.tas_siaga_item_masker_desc), medCat),
-            TasSiagaItem("senter", getString(R.string.tas_siaga_item_senter_name), getString(R.string.tas_siaga_item_senter_desc), commCat),
-            TasSiagaItem("power_bank", getString(R.string.tas_siaga_item_powerbank_name), getString(R.string.tas_siaga_item_powerbank_desc), commCat),
-            TasSiagaItem("radio_portabel", getString(R.string.tas_siaga_item_radio_name), getString(R.string.tas_siaga_item_radio_desc), commCat),
-            TasSiagaItem("peluit", getString(R.string.tas_siaga_item_peluit_name), getString(R.string.tas_siaga_item_peluit_desc), commCat),
-            TasSiagaItem("selimut_darurat", getString(R.string.tas_siaga_item_selimut_name), getString(R.string.tas_siaga_item_selimut_desc), otherCat),
-            TasSiagaItem("jas_hujan", getString(R.string.tas_siaga_item_jas_hujan_name), getString(R.string.tas_siaga_item_jas_hujan_desc), otherCat),
-            TasSiagaItem("pakaian_ganti", getString(R.string.tas_siaga_item_pakaian_name), getString(R.string.tas_siaga_item_pakaian_desc), otherCat),
+    private fun renderSummary(syncedCloud: Boolean, isAuth: Boolean) {
+        val total = allItems.size
+        val checked = allItems.count { it.dicentang }
+        val pct = if (total > 0) (checked * 100) / total else 0
+        binding.progressTasSiaga.max = total.coerceAtLeast(1)
+        binding.progressTasSiaga.progress = checked
+        binding.tvProgress.text = "$checked dari $total item siap ($pct%)"
+        binding.tvSyncBadge.text = when {
+            syncedCloud -> "Tersinkron Supabase Cloud"
+            isAuth -> "Tersimpan Lokal • Menunggu Koneksi"
+            else -> "Mode Demo • Tersimpan di Room Lokal"
+        }
+        binding.tvSyncBadge.setTextColor(
+            getColor(if (syncedCloud) R.color.hijau_aman else R.color.text_secondary),
         )
+
+        val expAlertCount = allItems.count {
+            val s = it.expiryStatus()
+            s == ExpiryStatus.EXPIRED || s == ExpiryStatus.SOON
+        }
+        if (expAlertCount > 0) {
+            binding.tvExpiryWarning.visibility = View.VISIBLE
+            binding.tvExpiryWarning.text = "Perhatian: $expAlertCount item sudah/segera kedaluwarsa — periksa & ganti!"
+        } else {
+            binding.tvExpiryWarning.visibility = View.GONE
+        }
+
+        binding.tvCompleteMessage.visibility =
+            if (total > 0 && checked == total) View.VISIBLE else View.GONE
+    }
+
+    private fun applyFilter() {
+        val filtered = when (activeFilter) {
+            "Semua" -> allItems
+            "Belum Siap" -> allItems.filter { !it.dicentang }
+            else -> allItems.filter { it.kategori == activeFilter }
+        }
+        adapter.submitList(filtered)
     }
 
     override fun onSupportNavigateUp(): Boolean {

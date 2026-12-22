@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/putih"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_badge_danger_very_high"
+        android:fontFamily="@font/poppins"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="5dp"
+        android:text="SINYAL DARURAT SOS"
+        android:textColor="@color/putih"
+        android:textSize="12sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvSosCountdown"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:fontFamily="@font/poppins"
+        android:text="3"
+        android:textColor="@color/merah_darurat"
+        android:textSize="48sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvSosStatusInfo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:fontFamily="@font/inter"
+        android:gravity="center"
+        android:text="Mengirim lokasi GPS &amp; Kartu Medis Anda dalam 3 detik..."
+        android:textColor="@color/hitam_pekat"
+        android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/tvSosRecipientsPreview"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:background="@color/surface_page"
+        android:fontFamily="@font/inter"
+        android:gravity="center"
+        android:padding="10dp"
+        android:textColor="@color/text_secondary"
+        android:textSize="12sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSosCancel"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_marginEnd="6dp"
+            android:layout_weight="1"
+            android:fontFamily="@font/poppins"
+            android:text="Batalkan"
+            android:textColor="@color/hitam_pekat"
+            android:textStyle="bold"
+            app:cornerRadius="14dp"
+            app:strokeColor="@color/chip_unselected_stroke" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSosSendNow"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_marginStart="6dp"
+            android:layout_weight="1"
+            android:fontFamily="@font/poppins"
+            android:text="Kirim Sekarang"
+            android:textColor="@color/putih"
+            android:textStyle="bold"
+            app:backgroundTint="@color/merah_darurat"
+            app:cornerRadius="14dp" />
+    </LinearLayout>
+</LinearLayout>

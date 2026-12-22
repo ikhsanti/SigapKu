@@ -4,11 +4,11 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="10dp"
-    app:cardBackgroundColor="@color/card_background"
+    android:layout_marginBottom="8dp"
+    app:cardBackgroundColor="@color/putih"
     app:cardCornerRadius="16dp"
-    app:cardElevation="3dp"
-    app:strokeColor="#1F000000"
+    app:cardElevation="1dp"
+    app:strokeColor="@color/card_subtle_stroke"
     app:strokeWidth="1dp">
 
     <LinearLayout
@@ -16,11 +16,24 @@
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:padding="16dp">
+        android:padding="12dp">
+
+        <TextView
+            android:id="@+id/tvContactNumber"
+            android:layout_width="56dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_icon_rounded_soft"
+            android:fontFamily="@font/poppins"
+            android:gravity="center"
+            android:textColor="@color/merah_darurat"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            tools:text="112" />
 
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
             android:layout_weight="1"
             android:orientation="vertical">
 
@@ -29,30 +42,34 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/poppins"
-                android:textColor="@color/hitam_pekat"
-                android:textSize="16sp"
+                android:textColor="@color/text_slate_primary"
+                android:textSize="14sp"
                 android:textStyle="bold"
                 tools:text="@string/contact_general" />
 
             <TextView
-                android:id="@+id/tvContactNumber"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
                 android:fontFamily="@font/inter"
-                android:textColor="@color/text_secondary"
-                android:textSize="14sp"
-                tools:text="112" />
+                android:text="Layanan Darurat 24 Jam"
+                android:textColor="@color/text_slate_secondary"
+                android:textSize="11sp" />
         </LinearLayout>
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnCallContact"
+            style="@style/Widget.Material3.Button.TonalButton"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="38dp"
             android:fontFamily="@font/poppins"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:paddingHorizontal="14dp"
             android:text="@string/btn_call_short"
-            android:textColor="@color/putih"
-            app:backgroundTint="@color/merah_darurat"
+            android:textColor="@color/merah_darurat"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            app:backgroundTint="@color/brand_tint_soft"
             app:cornerRadius="10dp" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

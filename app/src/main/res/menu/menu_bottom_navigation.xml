@@ -5,6 +5,10 @@
         android:icon="@drawable/ic_nav_home"
         android:title="@string/nav_home" />
     <item
+        android:id="@+id/navigation_info"
+        android:icon="@drawable/ic_tab_peringatan"
+        android:title="Pantau" />
+    <item
         android:id="@+id/navigation_contacts"
         android:icon="@drawable/ic_nav_contacts"
         android:title="@string/nav_contacts" />
@@ -12,8 +16,4 @@
         android:id="@+id/navigation_profile"
         android:icon="@drawable/ic_nav_profile"
         android:title="@string/nav_profile" />
-    <item
-        android:id="@+id/navigation_info"
-        android:icon="@drawable/ic_nav_info"
-        android:title="@string/nav_info" />
 </menu>

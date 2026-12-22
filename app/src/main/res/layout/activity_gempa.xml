@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/abu_terang"
+    android:background="@color/surface_page"
     android:orientation="vertical">
 
     <com.google.android.material.appbar.MaterialToolbar
@@ -13,6 +13,7 @@
         android:layout_height="?attr/actionBarSize"
         android:background="@color/merah_darurat"
         app:navigationIcon="@drawable/ic_arrow_back"
+        app:navigationIconTint="@color/putih"
         app:title="@string/gempa_title"
         app:titleTextAppearance="@style/TextAppearance.SigapKu.ToolbarTitle"
         app:titleTextColor="@color/putih" />

@@ -4,27 +4,29 @@ import android.content.res.ColorStateList
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
+import androidx.recyclerview.widget.DiffUtil
+import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.sigapku.app.R
+import com.sigapku.app.data.model.PeringatanDarurat
 import com.sigapku.app.databinding.ItemPeringatanBinding
 
 class PeringatanAdapter(
-    private val list: List<PeringatanModel>,
-    private val onItemClick: (PeringatanModel) -> Unit,
-) : RecyclerView.Adapter<PeringatanAdapter.PeringatanViewHolder>() {
+    private val onItemClick: (PeringatanDarurat) -> Unit,
+) : ListAdapter<PeringatanDarurat, PeringatanAdapter.PeringatanViewHolder>(DiffCallback) {
 
     inner class PeringatanViewHolder(
         private val binding: ItemPeringatanBinding,
     ) : RecyclerView.ViewHolder(binding.root) {
-        fun bind(item: PeringatanModel) {
+        fun bind(item: PeringatanDarurat) {
+            val context = binding.root.context
             binding.tvJudulPeringatan.text = item.judul
             binding.tvDeskripsiPeringatan.text = item.deskripsi
             binding.tvTingkatPeringatan.text = item.tingkat
-            binding.tvWaktuPeringatan.text = item.waktu
+            binding.tvWaktuPeringatan.text = "${item.wilayah} • ${item.sumber}"
             binding.imgPeringatan.contentDescription =
-                binding.root.context.getString(R.string.peringatan_icon_description_named, item.judul)
+                context.getString(R.string.peringatan_icon_description_named, item.judul)
 
-            val context = binding.root.context
             val (badgeColor, badgeTextColor) = when (item.tingkat) {
                 context.getString(R.string.peringatan_level_waspada) ->
                     R.color.danger_medium to R.color.hitam_pekat
@@ -40,6 +42,12 @@ class PeringatanAdapter(
             binding.tvTingkatPeringatan.backgroundTintList =
                 ColorStateList.valueOf(ContextCompat.getColor(context, badgeColor))
             binding.tvTingkatPeringatan.setTextColor(ContextCompat.getColor(context, badgeTextColor))
+            binding.imgPeringatan.imageTintList = ColorStateList.valueOf(
+                ContextCompat.getColor(
+                    context,
+                    if (item.tingkat == "Awas") R.color.merah_darurat else R.color.oranye_siaga,
+                ),
+            )
             binding.root.setOnClickListener { onItemClick(item) }
         }
     }
@@ -54,8 +62,14 @@ class PeringatanAdapter(
     }
 
     override fun onBindViewHolder(holder: PeringatanViewHolder, position: Int) {
-        holder.bind(list[position])
+        holder.bind(getItem(position))
     }
 
-    override fun getItemCount(): Int = list.size
+    private object DiffCallback : DiffUtil.ItemCallback<PeringatanDarurat>() {
+        override fun areItemsTheSame(oldItem: PeringatanDarurat, newItem: PeringatanDarurat): Boolean =
+            oldItem.id == newItem.id && oldItem.judul == newItem.judul
+
+        override fun areContentsTheSame(oldItem: PeringatanDarurat, newItem: PeringatanDarurat): Boolean =
+            oldItem == newItem
+    }
 }

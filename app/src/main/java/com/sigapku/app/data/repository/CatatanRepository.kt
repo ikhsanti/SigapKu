@@ -35,7 +35,10 @@ class CatatanRepository(
     }
 
     suspend fun refresh(): List<CatatanKejadian> {
-        val remoteList = api.getCatatan(BuildConfig.SUPABASE_API_KEY)
+        val remoteList = api.getCatatan(
+            apiKey = BuildConfig.SUPABASE_API_KEY,
+            bearer = RetrofitClient.bearerHeader(appContext),
+        )
         withContext(Dispatchers.IO) {
             dao.replaceAll(remoteList.map { it.toEntity() })
         }
@@ -51,7 +54,11 @@ class CatatanRepository(
             return Result.failure(OfflineException(appContext.getString(R.string.catatan_need_internet)))
         }
         return runCatching {
-            api.getCatatanById(BuildConfig.SUPABASE_API_KEY, "eq.$id").firstOrNull()
+            api.getCatatanById(
+                apiKey = BuildConfig.SUPABASE_API_KEY,
+                bearer = RetrofitClient.bearerHeader(appContext),
+                idFilter = "eq.$id",
+            ).firstOrNull()
                 ?: throw IllegalStateException(appContext.getString(R.string.catatan_load_failed))
         }
     }
@@ -67,15 +74,26 @@ class CatatanRepository(
             return Result.failure(OfflineException(appContext.getString(R.string.catatan_need_internet)))
         }
         val body = buildBody(judul, kategori, tingkatBahaya, lokasi, deskripsi)
-        val response = api.addCatatan(BuildConfig.SUPABASE_API_KEY, body)
+        var response = api.addCatatan(
+            apiKey = BuildConfig.SUPABASE_API_KEY,
+            bearer = RetrofitClient.bearerHeader(appContext),
+            catatan = body,
+        )
+        if (response.code() == 401 && RetrofitClient.refreshSessionIfPossible(appContext)) {
+            response = api.addCatatan(
+                apiKey = BuildConfig.SUPABASE_API_KEY,
+                bearer = RetrofitClient.bearerHeader(appContext),
+                catatan = body,
+            )
+        }
         return if (response.isSuccessful) {
-            refresh()
+            runCatching { refresh() }
             Result.success(Unit)
         } else {
             Result.failure(
                 HttpResponseException(
                     response.code(),
-                    appContext.getString(R.string.catatan_request_failed, response.code()),
+                    buildFriendlyHttpError(response.code()),
                 ),
             )
         }
@@ -93,15 +111,28 @@ class CatatanRepository(
             return Result.failure(OfflineException(appContext.getString(R.string.catatan_need_internet)))
         }
         val body = buildBody(judul, kategori, tingkatBahaya, lokasi, deskripsi)
-        val response = api.editCatatan(BuildConfig.SUPABASE_API_KEY, "eq.$id", body)
+        var response = api.editCatatan(
+            apiKey = BuildConfig.SUPABASE_API_KEY,
+            bearer = RetrofitClient.bearerHeader(appContext),
+            idFilter = "eq.$id",
+            catatan = body,
+        )
+        if (response.code() == 401 && RetrofitClient.refreshSessionIfPossible(appContext)) {
+            response = api.editCatatan(
+                apiKey = BuildConfig.SUPABASE_API_KEY,
+                bearer = RetrofitClient.bearerHeader(appContext),
+                idFilter = "eq.$id",
+                catatan = body,
+            )
+        }
         return if (response.isSuccessful) {
-            refresh()
+            runCatching { refresh() }
             Result.success(Unit)
         } else {
             Result.failure(
                 HttpResponseException(
                     response.code(),
-                    appContext.getString(R.string.catatan_request_failed, response.code()),
+                    buildFriendlyHttpError(response.code()),
                 ),
             )
         }
@@ -111,18 +142,34 @@ class CatatanRepository(
         if (!isOnline()) {
             return Result.failure(OfflineException(appContext.getString(R.string.catatan_need_internet)))
         }
-        val response = api.deleteCatatan(BuildConfig.SUPABASE_API_KEY, "eq.$id")
+        var response = api.deleteCatatan(
+            apiKey = BuildConfig.SUPABASE_API_KEY,
+            bearer = RetrofitClient.bearerHeader(appContext),
+            idFilter = "eq.$id",
+        )
+        if (response.code() == 401 && RetrofitClient.refreshSessionIfPossible(appContext)) {
+            response = api.deleteCatatan(
+                apiKey = BuildConfig.SUPABASE_API_KEY,
+                bearer = RetrofitClient.bearerHeader(appContext),
+                idFilter = "eq.$id",
+            )
+        }
         return if (response.isSuccessful) {
-            refresh()
+            runCatching { refresh() }
             Result.success(Unit)
         } else {
             Result.failure(
                 HttpResponseException(
                     response.code(),
-                    appContext.getString(R.string.catatan_request_failed, response.code()),
+                    buildFriendlyHttpError(response.code()),
                 ),
             )
         }
+    }
+
+    private fun buildFriendlyHttpError(code: Int): String = when (code) {
+        401, 403 -> "Akses ditolak ($code). Jalankan skrip RLS terbaru di Supabase SQL Editor."
+        else -> appContext.getString(R.string.catatan_request_failed, code)
     }
 
     private fun buildBody(

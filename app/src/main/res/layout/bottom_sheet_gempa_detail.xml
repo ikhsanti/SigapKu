@@ -77,14 +77,15 @@
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnLihatPeta"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="50dp"
         android:layout_marginTop="18dp"
         android:backgroundTint="@color/merah_darurat"
         android:fontFamily="@font/poppins"
-        android:minHeight="52dp"
         android:text="@string/gempa_view_on_map"
         android:textColor="@color/putih"
-        android:textStyle="bold" />
+        android:textStyle="bold"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        app:cornerRadius="12dp" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnTutup"

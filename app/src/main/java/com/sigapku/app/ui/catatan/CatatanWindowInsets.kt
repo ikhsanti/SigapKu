@@ -27,3 +27,22 @@ internal fun MaterialToolbar.applyCatatanStatusBarInset() {
     }
     ViewCompat.requestApplyInsets(this)
 }
+
+internal fun android.view.View.applyNavigationAndImeBottomInset() {
+    val baseLeft = paddingLeft
+    val baseTop = paddingTop
+    val baseRight = paddingRight
+    val baseBottom = paddingBottom
+
+    ViewCompat.setOnApplyWindowInsetsListener(this) { view, insets ->
+        val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime())
+        view.setPadding(
+            baseLeft + bars.left,
+            baseTop,
+            baseRight + bars.right,
+            baseBottom + bars.bottom,
+        )
+        insets
+    }
+    ViewCompat.requestApplyInsets(this)
+}

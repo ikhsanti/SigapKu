@@ -1,28 +1,26 @@
 package com.sigapku.app
 
-import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import android.util.Log
-import android.util.Patterns
-import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.LinearLayout
-import android.widget.TextView
-import androidx.core.content.edit
+import androidx.core.view.children
 import androidx.fragment.app.Fragment
-import com.google.android.material.button.MaterialButton
-import com.google.android.material.card.MaterialCardView
+import androidx.lifecycle.lifecycleScope
+import com.google.android.material.bottomsheet.BottomSheetDialog
+import com.google.android.material.chip.Chip
 import com.google.android.material.snackbar.Snackbar
+import com.sigapku.app.data.repository.ProfileRepository
+import com.sigapku.app.databinding.BottomSheetMedicalIdBinding
 import com.sigapku.app.databinding.FragmentProfilBinding
+import kotlinx.coroutines.launch
 
 class ProfilFragment : Fragment() {
 
     private var _binding: FragmentProfilBinding? = null
     private val binding get() = _binding!!
-    private val privateContacts = mutableListOf<String>()
+    private lateinit var profileRepository: ProfileRepository
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -34,133 +32,129 @@ class ProfilFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        val prefs = requireContext().getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
-        binding.tvProfileUsername.text =
-            prefs.getString(getString(R.string.preference_username_key), "").orEmpty()
-        binding.tvAppVersion.text = getString(
-            R.string.profile_app_version,
-            requireContext().packageManager.getPackageInfo(requireContext().packageName, 0)
-                .versionName.orEmpty(),
-        )
-        loadPrivateContacts()
-        renderPrivateContacts()
-        binding.btnAddPrivateContact.setOnClickListener { addPrivateContact() }
-        binding.btnProfileTutorial.setOnClickListener {
+        profileRepository = ProfileRepository(requireContext())
+        renderAll()
+
+        binding.btnEditMedicalId.setOnClickListener { showMedicalEditor() }
+        binding.cardMedicalId.setOnClickListener { showMedicalEditor() }
+        binding.cardStatTas.setOnClickListener {
+            startActivity(Intent(requireContext(), TasSiagaActivity::class.java))
+        }
+        binding.cardStatTips.setOnClickListener {
+            startActivity(Intent(requireContext(), TipsSiagaActivity::class.java))
+        }
+        binding.cardStatContacts.setOnClickListener {
+            (activity as? MainActivity)?.openNavigationTab(R.id.navigation_contacts)
+        }
+        binding.rowManageContacts.setOnClickListener {
+            (activity as? MainActivity)?.openNavigationTab(R.id.navigation_contacts)
+        }
+        binding.rowProfileTutorial.setOnClickListener {
             startActivity(
                 Intent(requireContext(), com.sigapku.app.ui.tutorial.TutorialActivity::class.java)
                     .putExtra(com.sigapku.app.ui.tutorial.TutorialActivity.EXTRA_FROM_SETTINGS, true),
             )
         }
         binding.btnProfileLogout.setOnClickListener {
-            Log.d("SigapKu", "Logout diklik")
             SessionManager.confirmLogout(requireActivity())
         }
-        binding.btnProfileLogout.bringToFront()
-    }
 
-    private fun loadPrivateContacts() {
-        val stored = requireContext().getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
-            .getString(KEY_SOS_CONTACTS, null)
-        privateContacts.clear()
-        if (!stored.isNullOrBlank()) {
-            privateContacts.addAll(stored.split(CONTACT_SEPARATOR).filter(String::isNotBlank))
-        }
-    }
-
-    private fun addPrivateContact() {
-        val number = binding.etPrivateContact.text?.toString()?.trim().orEmpty()
-        val digits = number.count(Char::isDigit)
-        when {
-            digits !in MIN_PHONE_DIGITS..MAX_PHONE_DIGITS || !Patterns.PHONE.matcher(number).matches() ->
-                showContactMessage(R.string.private_contact_invalid)
-            privateContacts.size >= MAX_PRIVATE_CONTACTS ->
-                showContactMessage(R.string.private_contact_limit)
-            privateContacts.any { it.filter(Char::isDigit) == number.filter(Char::isDigit) } ->
-                showContactMessage(R.string.private_contact_duplicate)
-            else -> {
-                privateContacts.add(number)
-                savePrivateContacts()
-                binding.etPrivateContact.text?.clear()
-                renderPrivateContacts()
+        if (SessionManager.isAuthenticatedWithSupabase(requireContext())) {
+            viewLifecycleOwner.lifecycleScope.launch {
+                val pulled = profileRepository.pullFromCloud()
+                if (pulled && _binding != null) renderAll()
             }
         }
     }
 
-    private fun removePrivateContact(number: String) {
-        privateContacts.remove(number)
-        savePrivateContacts()
-        renderPrivateContacts()
+    override fun onResume() {
+        super.onResume()
+        if (_binding != null) renderAll()
     }
 
-    private fun savePrivateContacts() {
-        requireContext().getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE).edit {
-            putString(KEY_SOS_CONTACTS, privateContacts.joinToString(CONTACT_SEPARATOR))
+    override fun onHiddenChanged(hidden: Boolean) {
+        super.onHiddenChanged(hidden)
+        if (!hidden && _binding != null) renderAll()
+    }
+
+    private fun renderAll() {
+        val ctx = requireContext()
+        binding.tvProfileUsername.text = SessionManager.getDisplayName(ctx)
+        val email = SessionManager.getUserEmail(ctx)
+        binding.tvProfileEmail.text = email.ifBlank { "Akun Lokal SigapKu" }
+        binding.tvAccountStatusBadge.text = if (SessionManager.isAuthenticatedWithSupabase(ctx)) {
+            "● Tersinkron Supabase Cloud"
+        } else {
+            "● Mode Demo / Lokal"
+        }
+
+        val summary = SessionManager.calculateReadiness(ctx)
+        binding.tvStatTas.text = "${summary.bagChecked}/${summary.bagTotal}"
+        binding.tvStatTips.text = "${summary.tipsLearned}/${summary.tipsTotal}"
+        binding.tvStatContacts.text = "${summary.contactsCount}/3"
+        binding.tvManageContactsLabel.text = "Kelola Kontak Keluarga (${summary.contactsCount}/3)"
+
+        val profile = SessionManager.getMedicalProfile(ctx)
+        binding.tvMedicalBloodType.text =
+            if (profile.golonganDarah == "Belum Tahu") "?" else profile.golonganDarah
+        binding.tvMedicalAllergies.text =
+            "Alergi: ${profile.alergi.ifBlank { "Tidak ada / belum diisi" }}"
+        binding.tvMedicalNotes.text =
+            "Catatan Medis: ${profile.riwayatMedis.ifBlank { "Belum diisi" }}"
+
+        val versionName = ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName.orEmpty()
+        binding.tvAppVersion.text = "SigapKu Versi $versionName"
+    }
+
+    private fun showMedicalEditor() {
+        val dialog = BottomSheetDialog(requireContext())
+        val sheet = BottomSheetMedicalIdBinding.inflate(layoutInflater)
+        dialog.setContentView(sheet.root)
+
+        val current = SessionManager.getMedicalProfile(requireContext())
+        sheet.etAllergies.setText(current.alergi)
+        sheet.etMedicalNotes.setText(current.riwayatMedis)
+        sheet.chipGroupBlood.children
+            .filterIsInstance<Chip>()
+            .firstOrNull { it.text.toString() == current.golonganDarah }
+            ?.let { sheet.chipGroupBlood.check(it.id) }
+
+        sheet.btnSaveMedical.setOnClickListener {
+            val selectedBlood = sheet.chipGroupBlood
+                .findViewById<Chip>(sheet.chipGroupBlood.checkedChipId)
+                ?.text?.toString() ?: "Belum Tahu"
+            val updated = MedicalProfile(
+                golonganDarah = selectedBlood,
+                alergi = sheet.etAllergies.text?.toString().orEmpty(),
+                riwayatMedis = sheet.etMedicalNotes.text?.toString().orEmpty(),
+            )
+            SessionManager.saveMedicalProfile(requireContext(), updated)
+            renderAll()
+            dialog.dismiss()
+            syncProfileToCloud("Kartu Medis Darurat diperbarui")
+        }
+        dialog.show()
+    }
+
+    private fun syncProfileToCloud(localMsg: String) {
+        if (!SessionManager.isAuthenticatedWithSupabase(requireContext())) {
+            showMessage(localMsg)
+            return
+        }
+        viewLifecycleOwner.lifecycleScope.launch {
+            val ok = profileRepository.pushToCloud()
+            if (_binding != null) {
+                showMessage(if (ok) "$localMsg & tersinkron ke Supabase" else "$localMsg (tersimpan lokal)")
+            }
         }
     }
 
-    private fun renderPrivateContacts() {
-        val container = binding.llPrivateContacts
-        container.removeAllViews()
-        privateContacts.forEach { number ->
-            val card = MaterialCardView(requireContext()).apply {
-                radius = resources.getDimension(R.dimen.private_contact_card_radius)
-                cardElevation = resources.getDimension(R.dimen.private_contact_card_elevation)
-                setCardBackgroundColor(requireContext().getColor(R.color.card_background))
-                strokeColor = requireContext().getColor(R.color.merah_darurat_light)
-                strokeWidth = resources.getDimensionPixelSize(R.dimen.private_contact_card_stroke)
-                layoutParams = LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT,
-                    ViewGroup.LayoutParams.WRAP_CONTENT,
-                ).apply {
-                    bottomMargin = resources.getDimensionPixelSize(R.dimen.private_contact_card_spacing)
-                }
-            }
-            val row = LinearLayout(requireContext()).apply {
-                gravity = Gravity.CENTER_VERTICAL
-                orientation = LinearLayout.HORIZONTAL
-                val padding = resources.getDimensionPixelSize(R.dimen.private_contact_card_padding)
-                setPadding(padding, padding, padding, padding)
-            }
-            val numberView = TextView(requireContext()).apply {
-                text = number
-                textSize = 16f
-                setTextColor(requireContext().getColor(R.color.hitam_pekat))
-                typeface = binding.tvAppVersion.typeface
-                layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
-            }
-            val removeButton = MaterialButton(
-                requireContext(),
-                null,
-                com.google.android.material.R.attr.materialButtonOutlinedStyle,
-            ).apply {
-                text = getString(R.string.private_contact_remove)
-                setTextColor(requireContext().getColor(R.color.merah_darurat))
-                setOnClickListener { removePrivateContact(number) }
-            }
-            row.addView(numberView)
-            row.addView(removeButton)
-            card.addView(row)
-            container.addView(card)
-        }
-        binding.btnAddPrivateContact.isEnabled = privateContacts.size < MAX_PRIVATE_CONTACTS
-        binding.etPrivateContact.isEnabled = privateContacts.size < MAX_PRIVATE_CONTACTS
-    }
-
-    private fun showContactMessage(messageId: Int) {
-        Snackbar.make(binding.root, messageId, Snackbar.LENGTH_LONG).show()
+    private fun showMessage(msg: String) {
+        _binding?.root?.let { Snackbar.make(it, msg, Snackbar.LENGTH_SHORT).show() }
     }
 
     override fun onDestroyView() {
         _binding = null
         super.onDestroyView()
-    }
-
-    companion object {
-        private const val PREF_NAME = "SigapKuPref"
-        private const val KEY_SOS_CONTACTS = "sos_contacts"
-        private const val CONTACT_SEPARATOR = "|"
-        private const val MAX_PRIVATE_CONTACTS = 3
-        private const val MIN_PHONE_DIGITS = 3
-        private const val MAX_PHONE_DIGITS = 15
     }
 }

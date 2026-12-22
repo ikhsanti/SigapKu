@@ -6,8 +6,8 @@
     <color name="merah_darurat_light">#FFCDD2</color>
     <color name="oranye_siaga">#FF6F00</color>
     <color name="hijau_aman">#2E7D32</color>
-    <color name="abu_terang">#F5F5F5</color>
-    <color name="hitam_pekat">#1A1A1A</color>
+    <color name="abu_terang">#F6F7F9</color>
+    <color name="hitam_pekat">#111827</color>
     <color name="putih">#FFFFFF</color>
 
     <!-- Color Aliases for Drawables & Compatibility -->
@@ -47,12 +47,12 @@
     <color name="danger_badge_text_dark">#1A1A1A</color>
     <color name="catatan_badge_background">#FFEBEE</color>
     <color name="catatan_badge_text">@color/merah_darurat_dark</color>
-    <color name="bottom_nav_inactive">#666666</color>
-    <color name="text_secondary">#666666</color>
+    <color name="bottom_nav_inactive">#6B7280</color>
+    <color name="text_secondary">#6B7280</color>
     <color name="putih_80">#CCFFFFFF</color>
     <color name="putih_70">#B3FFFFFF</color>
     <color name="putih_25">#40FFFFFF</color>
-    <color name="chip_unselected_stroke">#BDBDBD</color>
+    <color name="chip_unselected_stroke">#E5E7EB</color>
     <color name="chip_unselected_background">@color/putih</color>
     <color name="header_transparent">#00000000</color>
     <color name="putih_85">#D9FFFFFF</color>
@@ -70,4 +70,41 @@
     <color name="tas_siaga_checked_text">#888888</color>
     <color name="tas_siaga_complete_bg">#E8F5E9</color>
     <color name="tas_siaga_card_stroke">#1F000000</color>
+
+    <!-- SigapKu Mature Design System Tokens -->
+    <color name="surface_page">#F6F7F9</color>
+    <color name="card_subtle_stroke">#E5E7EB</color>
+    <color name="divider_hairline">#EEF0F3</color>
+    <color name="text_slate_primary">#111827</color>
+    <color name="text_slate_secondary">#6B7280</color>
+    <color name="text_slate_muted">#9CA3AF</color>
+    <color name="brand_tint_soft">#FEF2F2</color>
+    <color name="brand_border_soft">#FECACA</color>
+
+    <color name="status_safe_bg">#DCFCE7</color>
+    <color name="status_safe_text">#15803D</color>
+    <color name="status_warn_bg">#FEF3C7</color>
+    <color name="status_warn_text">#B45309</color>
+    <color name="status_danger_bg">#FEE2E2</color>
+    <color name="status_danger_text">#B91C1C</color>
+    <color name="status_info_bg">#EFF6FF</color>
+    <color name="status_info_text">#1D4ED8</color>
+    <color name="toolkit_active_bg">#D32F2F</color>
+    <color name="toolkit_idle_bg">#FEF2F2</color>
+    <color name="medical_card_bg">#FFFFFF</color>
+    <color name="medical_card_stroke">#FECACA</color>
+
+    <!-- Kept for backward references (harmonized subtle tones) -->
+    <color name="bento_red_bg">#FEF2F2</color>
+    <color name="bento_red_stroke">#FECACA</color>
+    <color name="bento_red_icon">#D32F2F</color>
+    <color name="bento_orange_bg">#FFF7ED</color>
+    <color name="bento_orange_stroke">#FED7AA</color>
+    <color name="bento_orange_icon">#EA580C</color>
+    <color name="bento_blue_bg">#EFF6FF</color>
+    <color name="bento_blue_stroke">#BFDBFE</color>
+    <color name="bento_blue_icon">#2563EB</color>
+    <color name="bento_green_bg">#ECFDF5</color>
+    <color name="bento_green_stroke">#A7F3D0</color>
+    <color name="bento_green_icon">#059669</color>
 </resources>

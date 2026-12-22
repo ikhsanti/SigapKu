@@ -35,6 +35,11 @@ android {
             "SUPABASE_BASE_URL",
             "\"https://qmsftdqtdxdaqsajoejb.supabase.co/rest/v1/\"",
         )
+        buildConfigField(
+            "String",
+            "SUPABASE_AUTH_URL",
+            "\"https://qmsftdqtdxdaqsajoejb.supabase.co/auth/v1/\"",
+        )
     }
 
     buildTypes {

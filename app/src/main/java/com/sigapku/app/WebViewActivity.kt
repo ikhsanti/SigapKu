@@ -38,14 +38,32 @@ class WebViewActivity : AppCompatActivity() {
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableEdgeToEdge(
+            statusBarStyle = androidx.activity.SystemBarStyle.dark(getColor(R.color.merah_darurat)),
+            navigationBarStyle = androidx.activity.SystemBarStyle.light(
+                getColor(R.color.putih),
+                getColor(R.color.putih),
+            ),
+        )
         binding = ActivityWebViewBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        val baseWebToolbarHeight = binding.toolbarWeb.layoutParams.height
+        val baseWebToolbarTop = binding.toolbarWeb.paddingTop
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { _, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            binding.root.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            binding.root.setPadding(systemBars.left, 0, systemBars.right, systemBars.bottom)
+            binding.toolbarWeb.layoutParams = binding.toolbarWeb.layoutParams.apply {
+                height = baseWebToolbarHeight + systemBars.top
+            }
+            binding.toolbarWeb.setPaddingRelative(
+                binding.toolbarWeb.paddingStart,
+                baseWebToolbarTop + systemBars.top,
+                binding.toolbarWeb.paddingEnd,
+                binding.toolbarWeb.paddingBottom,
+            )
             insets
         }
+        ViewCompat.requestApplyInsets(binding.root)
 
         setSupportActionBar(binding.toolbarWeb)
         supportActionBar?.title = intent.getStringExtra(EXTRA_JUDUL).orEmpty()

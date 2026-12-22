@@ -17,6 +17,7 @@ import java.util.Locale
 class CatatanAdapter(
     private val onDelete: (CatatanKejadian) -> Unit,
     private val onEdit: (CatatanKejadian) -> Unit,
+    private val onClickDetail: (CatatanKejadian) -> Unit = onEdit,
 ) : ListAdapter<CatatanKejadian, CatatanAdapter.CatatanViewHolder>(CatatanDiffCallback) {
 
     class CatatanViewHolder(val binding: ItemCatatanBinding) : RecyclerView.ViewHolder(binding.root)
@@ -71,7 +72,7 @@ class CatatanAdapter(
             tvLokasi.text = note.lokasi.orEmpty()
             tvDeskripsi.text = note.deskripsi.orEmpty()
             tvWaktu.text = formatCreateAt(note.createAt, root.context.getString(R.string.catatan_time_unavailable))
-            root.setOnClickListener { onEdit(note) }
+            root.setOnClickListener { onClickDetail(note) }
             btnEdit.setOnClickListener { onEdit(note) }
             btnHapus.setOnClickListener {
                 MaterialAlertDialogBuilder(root.context)
